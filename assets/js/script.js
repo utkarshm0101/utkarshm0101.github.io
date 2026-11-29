@@ -349,36 +349,63 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const patchSineWave = document.getElementById('patchSineWave');
 
-  // Hero background circuit: every <path data-pulses="N"> gets N signal pulses that
-  // ride the path's own geometry, so traces can be redrawn without touching this code.
+  // Background circuit boards: every <svg class="circuit-board-bg"> with a <g data-pulse-layer>
+  // gets N signal pulses on each <path data-pulses="N"> riding the path's own geometry.
   //   data-speed   travel speed in SVG units per second (default 90)
   //   data-color   pulse colour (default: the trace's stroke)
   //   data-reverse travel from the path's end to its start
-  const heroCircuitMcu = document.getElementById('heroCircuitMcu');
-  const heroCircuitPulseLayer = document.getElementById('heroCircuitPulses');
   const SVG_NS = 'http://www.w3.org/2000/svg';
-  const heroCircuitTraces = [];
-  if (heroCircuitPulseLayer) {
-    document.querySelectorAll('#heroCircuitBg path[data-pulses]').forEach((trace) => {
-      const length = trace.getTotalLength();
-      const count = Number(trace.dataset.pulses) || 1;
-      const dots = [];
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElementNS(SVG_NS, 'circle');
-        dot.setAttribute('r', Number(trace.getAttribute('stroke-width')) > 3 ? '3.6' : '2.6');
-        dot.setAttribute('fill', trace.dataset.color || trace.getAttribute('stroke'));
-        heroCircuitPulseLayer.appendChild(dot);
-        dots.push({ el: dot, offset: i / count });
-      }
-      heroCircuitTraces.push({
-        trace,
-        length,
-        dots,
-        speed: Number(trace.dataset.speed) || 90,
-        reverse: trace.hasAttribute('data-reverse'),
-        phase: Math.random(), // stagger traces so pulses don't leave in lockstep
+  const circuitBoards = [];
+
+  document.querySelectorAll('svg.circuit-board-bg').forEach((svg, boardIdx) => {
+    const pulseLayer = svg.querySelector('[data-pulse-layer]');
+    const mcuNodes = Array.from(svg.querySelectorAll('[data-mcu-glow]'));
+    const traces = [];
+
+    if (pulseLayer) {
+      svg.querySelectorAll('path[data-pulses]').forEach((trace) => {
+        const length = trace.getTotalLength();
+        if (!length) return;
+        const count = Number(trace.dataset.pulses) || 1;
+        const dots = [];
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElementNS(SVG_NS, 'circle');
+          dot.setAttribute('r', Number(trace.getAttribute('stroke-width')) > 3 ? '3.6' : '2.6');
+          dot.setAttribute('fill', trace.dataset.color || trace.getAttribute('stroke'));
+          pulseLayer.appendChild(dot);
+          dots.push({ el: dot, offset: i / count });
+        }
+        traces.push({
+          trace,
+          length,
+          dots,
+          speed: Number(trace.dataset.speed) || 90,
+          reverse: trace.hasAttribute('data-reverse'),
+          phase: Math.random(),
+        });
       });
+    }
+
+    circuitBoards.push({
+      svg,
+      traces,
+      mcuNodes,
+      phaseOffset: boardIdx * 0.9,
+      visible: true,
     });
+  });
+
+  if (circuitBoards.length > 0 && 'IntersectionObserver' in window) {
+    const boardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const board = circuitBoards.find((b) => b.svg === entry.target);
+          if (board) board.visible = entry.isIntersecting;
+        });
+      },
+      { rootMargin: '200px 0px' }
+    );
+    circuitBoards.forEach((b) => boardObserver.observe(b.svg));
   }
   const pcb1Pulse = document.getElementById('pcb1Pulse');
   const pcb1ReturnPulse = document.getElementById('pcb1ReturnPulse');
@@ -486,20 +513,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateSvgAnimations(t, dt) {
-    // Hero background circuit pulses
-    heroCircuitTraces.forEach((c) => {
-      c.phase = (c.phase + (dt * c.speed) / c.length) % 1;
-      c.dots.forEach(({ el, offset }) => {
-        const u = (c.phase + offset) % 1;
-        const p = c.trace.getPointAtLength((c.reverse ? 1 - u : u) * c.length);
-        el.setAttribute('cx', p.x.toFixed(1));
-        el.setAttribute('cy', p.y.toFixed(1));
+    // Background circuit board pulses & MCU glow across all sections
+    circuitBoards.forEach((board) => {
+      if (!board.visible) return;
+      board.traces.forEach((c) => {
+        c.phase = (c.phase + (dt * c.speed) / c.length) % 1;
+        c.dots.forEach(({ el, offset }) => {
+          const u = (c.phase + offset) % 1;
+          const p = c.trace.getPointAtLength((c.reverse ? 1 - u : u) * c.length);
+          el.setAttribute('cx', p.x.toFixed(1));
+          el.setAttribute('cy', p.y.toFixed(1));
+        });
       });
+      if (board.mcuNodes.length > 0) {
+        const glow = 0.1 + 0.1 * Math.max(0, Math.sin(t * 4 + board.phaseOffset));
+        const fillStr = `rgba(0,180,216,${glow.toFixed(2)})`;
+        board.mcuNodes.forEach((node) => node.setAttribute('fill', fillStr));
+      }
     });
-    if (heroCircuitMcu) {
-      const glow = 0.1 + 0.1 * Math.max(0, Math.sin(t * 4));
-      heroCircuitMcu.setAttribute('fill', `rgba(0,180,216,${glow.toFixed(2)})`);
-    }
 
     // Mission patch oscillating sine
     if (patchSineWave) {

@@ -121,7 +121,16 @@
 <body class="bg-blueprint-950 text-blueprint-100 font-mono antialiased min-h-screen p-2 md:p-6 lg:p-8 selection:bg-blueprint-500 selection:text-blueprint-950">
 
   <!-- BEGIN: MasterDraftingSheet -->
-  <div id="masterDraftingSheet" class="blueprint-grid blueprint-border-double relative max-w-[1720px] mx-auto p-4 sm:p-6 md:p-8 rounded-sm shadow-2xl overflow-hidden" data-purpose="drafting-sheet-canvas">
+  <div id="masterDraftingSheet" class="blueprint-grid blueprint-border-double relative isolate max-w-[1720px] mx-auto p-4 sm:p-6 md:p-8 rounded-sm shadow-2xl overflow-hidden" data-purpose="drafting-sheet-canvas">
+    <!-- Continuous vertical backplane bus rails spanning section gaps -->
+    <svg id="sheetSpineBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" class="absolute inset-0 w-full h-full -z-20 pointer-events-none opacity-40">
+      <line x1="120" y1="0" x2="120" y2="100" stroke="#134074" stroke-width="1.5" stroke-dasharray="6 4"></line>
+      <line x1="132" y1="0" x2="132" y2="100" stroke="#00B4D8" stroke-width="1"></line>
+      <line x1="594" y1="0" x2="594" y2="100" stroke="#134074" stroke-width="1.2" stroke-dasharray="4 4"></line>
+      <line x1="606" y1="0" x2="606" y2="100" stroke="#134074" stroke-width="1.2" stroke-dasharray="4 4"></line>
+      <line x1="1068" y1="0" x2="1068" y2="100" stroke="#00B4D8" stroke-width="1"></line>
+      <line x1="1080" y1="0" x2="1080" y2="100" stroke="#134074" stroke-width="1.5" stroke-dasharray="6 4"></line>
+    </svg>
 
     <!-- BEGIN: OuterCoordinateRulers -->
     <div class="flex justify-between items-center text-[10px] tracking-widest text-blueprint-300/60 border-b border-blueprint-500/30 pb-2 mb-4 select-none font-mono gap-2" data-purpose="horizontal-ruler-top">
@@ -137,7 +146,45 @@
     <!-- END: OuterCoordinateRulers -->
 
     <!-- BEGIN: MainHeader -->
-    <header class="border-b-2 border-blueprint-500/50 pb-6 mb-8" data-purpose="mission-header">
+    <header class="relative overflow-hidden isolate border border-blueprint-500/50 bg-blueprint-900/50 p-4 sm:p-6 mb-8" data-purpose="mission-header">
+      <svg id="headerCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute inset-0 w-full h-full -z-10 pointer-events-none opacity-65">
+        <defs>
+          <pattern id="headerCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="220" fill="url(#headerCircuitHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 0,34 L 260,34 L 310,84 L 840,84 L 890,34 L 1200,34" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="95" data-color="#90E0EF"></path>
+          <path d="M 0,186 L 340,186 L 390,136 L 780,136 L 830,186 L 1200,186" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="85" data-color="#90E0EF" data-reverse=""></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <path d="M 80,110 L 240,110 L 270,80 L 520,80" stroke="#00B4D8" stroke-width="1.5" data-pulses="1" data-speed="120"></path>
+          <path d="M 80,122 L 246,122 L 276,92 L 520,92" stroke="#CAF0F8" stroke-width="1.4" data-pulses="1" data-speed="120"></path>
+          <path d="M 640,48 L 760,48 L 800,88 L 1160,88" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="105" data-color="#34d399"></path>
+          <path d="M 640,60 L 754,60 L 794,100 L 1160,100" stroke="#90E0EF" stroke-width="1.4"></path>
+          <path d="M 120,220 L 120,160 L 170,110" stroke="#00B4D8" stroke-width="2.2" data-pulses="1" data-speed="65" data-color="#fbbf24"></path>
+          <path d="M 1080,220 L 1080,150 L 1030,100" stroke="#00B4D8" stroke-width="2.2"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.3" fill="#061325">
+          <circle cx="24" cy="24" r="9"></circle><circle cx="24" cy="24" r="4"></circle>
+          <circle cx="1176" cy="24" r="9"></circle><circle cx="1176" cy="24" r="4"></circle>
+          <circle cx="24" cy="196" r="9"></circle><circle cx="24" cy="196" r="4"></circle>
+          <circle cx="1176" cy="196" r="9"></circle><circle cx="1176" cy="196" r="4"></circle>
+          <rect data-mcu-glow="" x="520" y="64" width="120" height="46" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.5"></rect>
+          <rect x="330" y="34" width="14" height="8"></rect>
+          <rect x="700" y="156" width="14" height="8"></rect>
+          <circle cx="440" cy="144" r="3.5" stroke="#00B4D8"></circle>
+          <circle cx="880" cy="144" r="3.5" stroke="#00B4D8"></circle>
+        </g>
+        <g fill="#CAF0F8" fill-opacity="0.6">
+          <text x="580" y="90" font-size="9" text-anchor="middle">CLK_PLL // 24MHz</text>
+          <text x="108" y="102" font-size="7" text-anchor="start">J0: JTAG</text>
+          <text x="1110" y="80" font-size="7" text-anchor="end">REF_SYNC</text>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <!-- Left: Mission Monogram & Telemetry Identifier -->
         <div class="flex items-center gap-4">
@@ -171,19 +218,19 @@
 
         <!-- Right: Technical Specification Header Badges -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
             <span class="block text-[9px] text-blueprint-300 uppercase">INSTITUTION</span>
             <span class="font-bold text-white">CU BOULDER</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
             <span class="block text-[9px] text-blueprint-300 uppercase">DEGREE TRACK</span>
             <span class="font-bold text-white">BS &amp; MS EE</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
             <span class="block text-[9px] text-blueprint-300 uppercase">SPACE LAB</span>
             <span class="font-bold text-blueprint-500">NASA COSGC</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
             <span class="block text-[9px] text-blueprint-300 uppercase">ATHLETICS</span>
             <span class="font-bold text-emerald-300">D1 ULTIMATE</span>
           </div>
@@ -192,19 +239,19 @@
 
       <!-- Revision Index Nav Bar -->
       <nav id="blueprintNav" class="mt-6 pt-4 border-t border-dashed border-blueprint-500/40 flex flex-wrap items-center gap-2 text-xs" data-purpose="revision-navigation">
-        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2 nav-active" href="#about">
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2 nav-active" href="#about">
           <span class="text-blueprint-500">§01</span> <span>ABOUT &amp; TELEMETRY</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#pcb-designs">
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#pcb-designs">
           <span class="text-blueprint-500">§02</span> <span>CUSTOM PCB DESIGNS</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#labs">
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#labs">
           <span class="text-blueprint-500">§03</span> <span>LAB PROJECTS</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#skills">
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#skills">
           <span class="text-blueprint-500">§04</span> <span>SKILLS MATRIX</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#contact">
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#contact">
           <span class="text-blueprint-500">§05</span> <span>COMM LINK</span>
         </a>
         <div class="ml-auto flex items-center text-[11px] text-blueprint-300/70 italic px-2">
@@ -217,7 +264,7 @@
     <!-- BEGIN: HeroAndAboutSection -->
     <section class="mb-12 border border-blueprint-500/60 bg-blueprint-900/60 relative overflow-hidden isolate p-4 sm:p-8 xl:p-12" data-purpose="hero-schematic" id="about">
       <!-- Live circuit board drawn behind the section (generated geometry; pulses animated by script.js section 6) -->
-      <svg id="heroCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-75">
+      <svg id="heroCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-75">
         <defs>
           <pattern id="heroCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
@@ -330,7 +377,7 @@
           <path d="M 632,240 L 632,248 M 632,392 L 632,400 M 520,352 L 528,352 M 672,352 L 680,352"></path>
           <path d="M 642,240 L 642,248 M 642,392 L 642,400 M 520,362 L 528,362 M 672,362 L 680,362"></path>
         </g>
-        <rect id="heroCircuitMcu" x="528" y="248" width="144" height="144" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
+        <rect id="heroCircuitMcu" data-mcu-glow="" x="528" y="248" width="144" height="144" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
         <circle cx="540" cy="260" r="3.5" fill="#90E0EF"></circle>
         <rect x="980" y="470" width="90" height="90" fill="#061325" stroke="#00B4D8" stroke-width="1.6"></rect>
         <g fill="#90E0EF" fill-opacity="0.7">
@@ -385,7 +432,7 @@
           <text x="760" y="140" font-size="8" fill-opacity="0.6" text-anchor="start">GPIO[0:3]</text>
           <text x="470" y="690" font-size="9" fill-opacity="0.6" text-anchor="start">UM-01 REV A // CU BOULDER EE</text>
         </g>
-        <g id="heroCircuitPulses" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+        <g id="heroCircuitPulses" data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
       </svg>
 
       <!-- Watermark Corner Notation -->
@@ -492,7 +539,78 @@
     <!-- END: HeroAndAboutSection -->
 
     <!-- BEGIN: CustomPCBDesignsSection -->
-    <section class="mb-12" data-purpose="custom-pcb-designs" id="pcb-designs">
+    <section class="mb-12 border border-blueprint-500/50 bg-blueprint-900/50 relative overflow-hidden isolate p-4 sm:p-6 md:p-8" data-purpose="custom-pcb-designs" id="pcb-designs">
+      <svg id="pcbDesignsCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-70">
+        <defs>
+          <pattern id="pcbDesignsHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="800" fill="url(#pcbDesignsHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 120,0 L 120,120 L 220,220 L 220,560 L 120,660 L 120,800" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="75" data-color="#90E0EF"></path>
+          <path d="M 1080,0 L 1080,140 L 970,250 L 970,580 L 1080,690 L 1080,800" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="80" data-color="#90E0EF" data-reverse=""></path>
+          <path d="M 0,400 L 420,400 L 460,360 L 740,360 L 780,400 L 1200,400" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="95" data-color="#90E0EF"></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <!-- Serpentine length-matched differential pair -->
+          <path d="M 40,210 L 240,210 L 260,190 L 280,210 L 300,190 L 320,210 L 340,190 L 360,210 L 530,210 L 560,240 L 560,340" stroke="#00B4D8" stroke-width="1.5" data-pulses="2" data-speed="130"></path>
+          <path d="M 40,224 L 240,224 L 260,204 L 280,224 L 300,204 L 320,224 L 340,204 L 360,224 L 522,224 L 548,250 L 548,340" stroke="#CAF0F8" stroke-width="1.5" data-pulses="2" data-speed="130"></path>
+          <!-- Bus traces from central router U5 -->
+          <path d="M 656,360 L 820,360 L 880,300 L 1160,300" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="90" data-color="#34d399"></path>
+          <path d="M 656,374 L 826,374 L 886,314 L 1160,314" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="100" data-color="#34d399"></path>
+          <path d="M 656,388 L 832,388 L 892,328 L 1160,328" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="110" data-color="#34d399"></path>
+          <!-- Power trunk -->
+          <path d="M 0,680 L 340,680 L 420,600 L 560,600 L 560,464" stroke="#00B4D8" stroke-width="3.2" data-pulses="1" data-speed="55" data-color="#fbbf24"></path>
+          <path d="M 640,464 L 640,610 L 760,730 L 1200,730" stroke="#00B4D8" stroke-width="3.2" data-pulses="1" data-speed="58" data-color="#fbbf24"></path>
+          <!-- Vertical spine bridges -->
+          <path d="M 594,0 L 594,340" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="85"></path>
+          <path d="M 606,464 L 606,800" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="85"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.4" fill="#061325">
+          <!-- Corner mounting holes -->
+          <circle cx="30" cy="30" r="11"></circle><circle cx="30" cy="30" r="5"></circle>
+          <circle cx="1170" cy="30" r="11"></circle><circle cx="1170" cy="30" r="5"></circle>
+          <circle cx="30" cy="770" r="11"></circle><circle cx="30" cy="770" r="5"></circle>
+          <circle cx="1170" cy="770" r="11"></circle><circle cx="1170" cy="770" r="5"></circle>
+          <!-- QFP IC U5 -->
+          <rect data-mcu-glow="" x="536" y="340" width="120" height="124" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
+          <!-- Edge connector J3 -->
+          <rect x="-4" y="190" width="44" height="54" rx="4"></rect>
+          <!-- SMD resistors/caps -->
+          <rect x="440" y="160" width="14" height="8"></rect>
+          <rect x="760" y="250" width="14" height="8"></rect>
+          <rect x="300" y="640" width="14" height="8"></rect>
+          <rect x="880" y="640" width="14" height="8"></rect>
+          <rect x="180" y="390" width="8" height="14"></rect>
+          <rect x="1020" y="390" width="8" height="14"></rect>
+        </g>
+        <g stroke="#00B4D8" stroke-width="1.2" fill="#061325">
+          <circle cx="220" cy="220" r="4"></circle>
+          <circle cx="420" cy="400" r="4"></circle>
+          <circle cx="780" cy="400" r="4"></circle>
+          <circle cx="420" cy="600" r="4"></circle>
+          <circle cx="880" cy="300" r="4"></circle>
+          <circle cx="970" cy="580" r="4"></circle>
+          <circle cx="160" cy="520" r="4"></circle>
+          <circle cx="1040" cy="140" r="4"></circle>
+        </g>
+        <g fill="#CAF0F8">
+          <text x="596" y="396" font-size="12" text-anchor="middle">U5</text>
+          <text x="596" y="414" font-size="8" fill-opacity="0.8" text-anchor="middle">ALTIUM_BUS</text>
+          <text x="20" y="182" font-size="9" fill-opacity="0.75" text-anchor="middle">J3</text>
+          <text x="285" y="180" font-size="8" fill-opacity="0.6" text-anchor="middle">90Ω DIFF MATCH</text>
+          <text x="960" y="290" font-size="8" fill-opacity="0.6" text-anchor="start">SPI_CTRL[0:2]</text>
+          <text x="596" y="788" font-size="9" fill-opacity="0.6" text-anchor="middle">UM-02 // HARDWARE LAYOUT MATRIX</text>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
+      <!-- Watermark Corner Notation -->
+      <div class="hidden sm:block absolute top-2 right-3 text-[10px] text-blueprint-300/40 tracking-widest pointer-events-none">
+        FIG. 2.0 - ALTIUM HARDWARE BACKPLANE
+      </div>
+
       <!-- Section Header with Technical Division Rule -->
       <div class="flex items-center gap-4 mb-6">
         <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
@@ -507,7 +625,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- Board 1: Altium Fundamentals -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-01">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-01">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-01</span>
@@ -554,7 +672,7 @@
         </article>
 
         <!-- Board 2: Layout Practices Comparison -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-02">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-02">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-02</span>
@@ -602,7 +720,7 @@
         </article>
 
         <!-- Board 3: Custom Arduino Microcontroller -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-03">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-03">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-03</span>
@@ -651,7 +769,7 @@
         </article>
 
         <!-- Board 4 -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-04">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-04">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-04</span>
@@ -704,7 +822,84 @@
     <!-- END: CustomPCBDesignsSection -->
 
     <!-- BEGIN: LabProjectsSection -->
-    <section class="mb-12" data-purpose="active-projects-payloads" id="labs">
+    <section class="mb-12 border border-blueprint-500/50 bg-blueprint-900/50 relative overflow-hidden isolate p-4 sm:p-6 md:p-8" data-purpose="active-projects-payloads" id="labs">
+      <svg id="labsCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 840" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-70">
+        <defs>
+          <pattern id="labsCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="840" fill="url(#labsCircuitHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 120,0 L 120,240 L 240,360 L 240,680 L 120,800 L 120,840" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="72" data-color="#90E0EF"></path>
+          <path d="M 1080,0 L 1080,220 L 960,340 L 960,640 L 1080,760 L 1080,840" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="76" data-color="#90E0EF" data-reverse=""></path>
+          <path d="M 0,420 L 340,420 L 400,480 L 820,480 L 880,420 L 1200,420" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="90" data-color="#90E0EF"></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <!-- Kelvin 4-wire sense differential lines -->
+          <path d="M 60,170 L 320,170 L 390,240 L 530,240" stroke="#00B4D8" stroke-width="1.5" data-pulses="2" data-speed="135"></path>
+          <path d="M 60,184 L 314,184 L 384,254 L 530,254" stroke="#CAF0F8" stroke-width="1.5" data-pulses="2" data-speed="135"></path>
+          <!-- ADC readout bus -->
+          <path d="M 660,230 L 840,230 L 910,160 L 1160,160" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="100" data-color="#34d399"></path>
+          <path d="M 660,244 L 846,244 L 916,174 L 1160,174" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="110" data-color="#34d399"></path>
+          <path d="M 660,258 L 852,258 L 922,188 L 1160,188" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="120" data-color="#34d399"></path>
+          <!-- Slammer power rail -->
+          <path d="M 0,630 L 270,630 L 330,570 L 550,570" stroke="#00B4D8" stroke-width="3.4" data-pulses="1" data-speed="55" data-color="#fbbf24"></path>
+          <path d="M 650,570 L 890,570 L 970,650 L 1200,650" stroke="#00B4D8" stroke-width="3.4" data-pulses="1" data-speed="62" data-color="#fbbf24"></path>
+          <!-- Spine & probe spurs -->
+          <path d="M 594,0 L 594,195" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="80"></path>
+          <path d="M 606,610 L 606,840" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="80"></path>
+          <path d="M 595,315 L 595,525" stroke="#00B4D8" stroke-width="1.6" data-pulses="1" data-speed="95"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.4" fill="#061325">
+          <circle cx="30" cy="30" r="11"></circle><circle cx="30" cy="30" r="5"></circle>
+          <circle cx="1170" cy="30" r="11"></circle><circle cx="1170" cy="30" r="5"></circle>
+          <circle cx="30" cy="810" r="11"></circle><circle cx="30" cy="810" r="5"></circle>
+          <circle cx="1170" cy="810" r="11"></circle><circle cx="1170" cy="810" r="5"></circle>
+          <!-- U6 ADC IC -->
+          <rect data-mcu-glow="" x="530" y="195" width="130" height="120" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
+          <!-- U7 Slammer MOSFET & L1 Choke -->
+          <rect x="550" y="525" width="100" height="85" fill="rgba(0,180,216,0.1)" stroke="#00B4D8" stroke-width="1.6"></rect>
+          <rect x="330" y="555" width="54" height="30" rx="6"></rect>
+          <!-- Decoupling cap bank -->
+          <rect x="440" y="520" width="14" height="8"></rect>
+          <rect x="464" y="520" width="14" height="8"></rect>
+          <rect x="488" y="520" width="14" height="8"></rect>
+          <rect x="740" y="520" width="14" height="8"></rect>
+          <rect x="764" y="520" width="14" height="8"></rect>
+          <!-- Probe test points -->
+          <circle cx="190" cy="177" r="6" stroke="#34d399"></circle>
+          <circle cx="880" cy="230" r="6" stroke="#34d399"></circle>
+          <circle cx="270" cy="630" r="6" stroke="#fbbf24"></circle>
+        </g>
+        <g stroke="#00B4D8" stroke-width="1.2" fill="#061325">
+          <circle cx="240" cy="360" r="4"></circle>
+          <circle cx="390" cy="240" r="4"></circle>
+          <circle cx="840" cy="230" r="4"></circle>
+          <circle cx="960" cy="340" r="4"></circle>
+          <circle cx="400" cy="480" r="4"></circle>
+          <circle cx="820" cy="480" r="4"></circle>
+          <circle cx="170" cy="700" r="4"></circle>
+          <circle cx="1020" cy="710" r="4"></circle>
+        </g>
+        <g fill="#CAF0F8">
+          <text x="595" y="250" font-size="12" text-anchor="middle">U6</text>
+          <text x="595" y="268" font-size="8" fill-opacity="0.8" text-anchor="middle">KEYSIGHT_ADC</text>
+          <text x="600" y="566" font-size="11" text-anchor="middle">U7</text>
+          <text x="600" y="582" font-size="8" fill-opacity="0.8" text-anchor="middle">SLAMMER_FET</text>
+          <text x="357" y="574" font-size="8" fill-opacity="0.8" text-anchor="middle">L1</text>
+          <text x="190" y="162" font-size="8" fill-opacity="0.6" text-anchor="middle">TP1: KELVIN</text>
+          <text x="270" y="615" font-size="8" fill-opacity="0.6" text-anchor="middle">TP2: +5V0_PDN</text>
+          <text x="595" y="828" font-size="9" fill-opacity="0.6" text-anchor="middle">UM-03 // MIXED-SIGNAL LAB BENCH</text>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
+      <!-- Watermark Corner Notation -->
+      <div class="hidden sm:block absolute top-2 right-3 text-[10px] text-blueprint-300/40 tracking-widest pointer-events-none">
+        FIG. 3.0 - MIXED-SIGNAL &amp; PDN TESTBENCH
+      </div>
+
       <!-- Section Header with Technical Division Rule -->
       <div class="flex items-center gap-4 mb-6">
         <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
@@ -719,7 +914,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Lab 1: 555 Timer Comparison -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-01">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-01">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-01</span>
@@ -750,7 +945,7 @@
         </article>
 
         <!-- Lab 5: Voltage Droop & Decoupling Capacitors -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-05">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-05">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-05</span>
@@ -781,7 +976,7 @@
         </article>
 
         <!-- Lab 9: Cross Talk & Return Planes -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-09">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-09">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-09</span>
@@ -827,7 +1022,7 @@
         </article>
 
         <!-- Lab 11 & 12: Trace Resistance & Current Limitations -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-11-12">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-11-12">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-11/12</span>
@@ -869,7 +1064,7 @@
         </article>
 
         <!-- Lab 18: Inrush Currents -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-18">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-18">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-18</span>
@@ -900,7 +1095,7 @@
         </article>
 
         <!-- Lab 21: Voltages from Devices Under Test -->
-        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-21">
+        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-21">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-21</span>
@@ -935,7 +1130,61 @@
     <!-- END: LabProjectsSection -->
 
     <!-- BEGIN: TechnicalCompetenciesSection -->
-    <section class="mb-12" data-purpose="competencies-matrix" id="skills">
+    <section class="mb-12 border border-blueprint-500/50 bg-blueprint-900/50 relative overflow-hidden isolate p-4 sm:p-6 md:p-8" data-purpose="competencies-matrix" id="skills">
+      <svg id="skillsCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-70">
+        <defs>
+          <pattern id="skillsCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="420" fill="url(#skillsCircuitHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 120,0 L 120,160 L 220,260 L 980,260 L 1080,160 L 1080,420" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="85" data-color="#90E0EF"></path>
+          <path d="M 0,340 L 290,340 L 350,280 L 850,280 L 910,340 L 1200,340" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="78" data-color="#90E0EF" data-reverse=""></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <!-- Parallel FPGA bus -->
+          <path d="M 40,120 L 280,120 L 340,180 L 530,180" stroke="#00B4D8" stroke-width="1.5" data-pulses="1" data-speed="120"></path>
+          <path d="M 40,134 L 274,134 L 334,194 L 530,194" stroke="#CAF0F8" stroke-width="1.5" data-pulses="1" data-speed="120"></path>
+          <path d="M 40,148 L 268,148 L 328,208 L 530,208" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="110"></path>
+          <path d="M 670,180 L 870,180 L 930,120 L 1160,120" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="105" data-color="#34d399"></path>
+          <path d="M 670,194 L 876,194 L 936,134 L 1160,134" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="115" data-color="#34d399"></path>
+          <path d="M 670,208 L 882,208 L 942,148 L 1160,148" stroke="#90E0EF" stroke-width="1.4"></path>
+          <path d="M 600,0 L 600,150" stroke="#00B4D8" stroke-width="2" data-pulses="1" data-speed="70" data-color="#fbbf24"></path>
+          <path d="M 600,270 L 600,420" stroke="#00B4D8" stroke-width="2" data-pulses="1" data-speed="70" data-color="#fbbf24"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.4" fill="#061325">
+          <circle cx="30" cy="30" r="10"></circle><circle cx="30" cy="30" r="4.5"></circle>
+          <circle cx="1170" cy="30" r="10"></circle><circle cx="1170" cy="30" r="4.5"></circle>
+          <circle cx="30" cy="390" r="10"></circle><circle cx="30" cy="390" r="4.5"></circle>
+          <circle cx="1170" cy="390" r="10"></circle><circle cx="1170" cy="390" r="4.5"></circle>
+          <rect data-mcu-glow="" x="530" y="150" width="140" height="120" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
+          <rect x="380" y="100" width="14" height="8"></rect>
+          <rect x="810" y="100" width="14" height="8"></rect>
+          <rect x="440" y="340" width="14" height="8"></rect>
+          <rect x="750" y="340" width="14" height="8"></rect>
+        </g>
+        <g stroke="#00B4D8" stroke-width="1.2" fill="#061325">
+          <circle cx="280" cy="120" r="4"></circle>
+          <circle cx="870" cy="180" r="4"></circle>
+          <circle cx="220" cy="260" r="4"></circle>
+          <circle cx="980" cy="260" r="4"></circle>
+        </g>
+        <g fill="#CAF0F8">
+          <text x="600" y="206" font-size="11" text-anchor="middle">U8</text>
+          <text x="600" y="222" font-size="8" fill-opacity="0.8" text-anchor="middle">ARTIX_FPGA</text>
+          <text x="160" y="110" font-size="8" fill-opacity="0.6" text-anchor="start">BUS_IN[0:2]</text>
+          <text x="1040" y="110" font-size="8" fill-opacity="0.6" text-anchor="end">LOGIC_OUT[0:2]</text>
+          <text x="600" y="408" font-size="9" fill-opacity="0.6" text-anchor="middle">UM-04 // INSTRUMENTATION LOGIC BUS</text>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
+      <!-- Watermark Corner Notation -->
+      <div class="hidden sm:block absolute top-2 right-3 text-[10px] text-blueprint-300/40 tracking-widest pointer-events-none">
+        FIG. 4.0 - INSTRUMENTATION MATRIX BUS
+      </div>
+
       <!-- Section Header -->
       <div class="flex items-center gap-4 mb-6">
         <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
@@ -947,7 +1196,7 @@
       </div>
 
       <!-- Specification Matrix Styled Table -->
-      <div class="border border-blueprint-500/60 bg-blueprint-900/30 overflow-x-auto">
+      <div class="border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse spec-table" data-purpose="competency-table">
           <thead>
             <tr class="bg-blueprint-800/80 text-white font-sans uppercase tracking-wider text-[11px]">
@@ -1019,10 +1268,66 @@
     <!-- END: TechnicalCompetenciesSection -->
 
     <!-- BEGIN: AcademicAndContactGrid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12" data-purpose="academic-contact-container">
+    <div class="mb-12 border border-blueprint-500/50 bg-blueprint-900/50 relative overflow-hidden isolate p-4 sm:p-6 md:p-8" data-purpose="academic-contact-container">
+      <svg id="contactCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMin slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute top-0 left-1/2 -translate-x-1/2 w-full min-w-[1200px] h-auto lg:h-full -z-10 pointer-events-none opacity-70">
+        <defs>
+          <pattern id="contactCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="620" fill="url(#contactCircuitHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 120,0 L 120,160 L 240,280 L 240,540 L 120,620" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="72" data-color="#90E0EF"></path>
+          <path d="M 1080,0 L 1080,150 L 960,270 L 960,530 L 1080,620" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="78" data-color="#90E0EF" data-reverse=""></path>
+          <path d="M 0,460 L 380,460 L 440,400 L 760,400 L 820,460 L 1200,460" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="88" data-color="#90E0EF"></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <!-- RF Telemetry feed & UART duplex -->
+          <path d="M 40,180 L 290,180 L 350,240 L 520,240" stroke="#00B4D8" stroke-width="1.6" data-pulses="2" data-speed="130"></path>
+          <path d="M 40,194 L 284,194 L 344,254 L 520,254" stroke="#CAF0F8" stroke-width="1.5" data-pulses="2" data-speed="130" data-reverse=""></path>
+          <path d="M 650,240 L 860,240 L 910,190 L 1120,190" stroke="#90E0EF" stroke-width="1.5" data-pulses="1" data-speed="110" data-color="#34d399"></path>
+          <path d="M 650,256 L 866,256 L 916,206 L 1120,206" stroke="#90E0EF" stroke-width="1.5" data-pulses="1" data-speed="95" data-color="#34d399"></path>
+          <path d="M 585,0 L 585,190" stroke="#00B4D8" stroke-width="2.2" data-pulses="1" data-speed="65" data-color="#fbbf24"></path>
+          <path d="M 585,320 L 585,620" stroke="#00B4D8" stroke-width="2.2" data-pulses="1" data-speed="65" data-color="#fbbf24"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.4" fill="#061325">
+          <circle cx="30" cy="30" r="10"></circle><circle cx="30" cy="30" r="4.5"></circle>
+          <circle cx="1170" cy="30" r="10"></circle><circle cx="1170" cy="30" r="4.5"></circle>
+          <circle cx="30" cy="590" r="10"></circle><circle cx="30" cy="590" r="4.5"></circle>
+          <circle cx="1170" cy="590" r="10"></circle><circle cx="1170" cy="590" r="4.5"></circle>
+          <rect data-mcu-glow="" x="520" y="190" width="130" height="130" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.8"></rect>
+          <rect x="1120" y="172" width="44" height="52" rx="4"></rect>
+          <rect x="340" y="120" width="14" height="8"></rect>
+          <rect x="810" y="120" width="14" height="8"></rect>
+          <rect x="400" y="510" width="14" height="8"></rect>
+          <rect x="770" y="510" width="14" height="8"></rect>
+        </g>
+        <g stroke="#00B4D8" stroke-width="1.2" fill="#061325">
+          <circle cx="240" cy="280" r="4"></circle>
+          <circle cx="960" cy="270" r="4"></circle>
+          <circle cx="440" cy="400" r="4"></circle>
+          <circle cx="760" cy="400" r="4"></circle>
+        </g>
+        <g fill="#CAF0F8">
+          <text x="585" y="250" font-size="11" text-anchor="middle">U9</text>
+          <text x="585" y="268" font-size="8" fill-opacity="0.8" text-anchor="middle">COSGC_TLM</text>
+          <text x="1142" y="164" font-size="9" fill-opacity="0.75" text-anchor="middle">J5</text>
+          <text x="160" y="170" font-size="8" fill-opacity="0.6" text-anchor="start">UART_TX/RX</text>
+          <text x="900" y="180" font-size="8" fill-opacity="0.6" text-anchor="end">RF_UPLINK</text>
+          <text x="585" y="608" font-size="9" fill-opacity="0.6" text-anchor="middle">UM-05 // TELEMETRY UPLINK TRANSCEIVER</text>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
+      <!-- Watermark Corner Notation -->
+      <div class="hidden sm:block absolute top-2 right-3 text-[10px] text-blueprint-300/40 tracking-widest pointer-events-none">
+        FIG. 5.0 - COSGC AVIONICS &amp; COMM UPLINK
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
       <!-- Academic & Activities Log (Left 5 cols) -->
-      <section class="lg:col-span-5 border border-blueprint-500/60 bg-blueprint-900/40 p-5 flex flex-col justify-between" data-purpose="academic-log">
+      <section class="lg:col-span-5 border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] p-5 flex flex-col justify-between" data-purpose="academic-log">
         <div>
           <div class="text-[10px] text-blueprint-300 tracking-widest uppercase border-b border-blueprint-500/30 pb-2 mb-3">
             ACADEMIC LOG // ACTIVITIES &amp; LEADERSHIP
@@ -1063,7 +1368,7 @@
       </section>
 
       <!-- Communication Link / Contact Section (Right 7 cols) -->
-      <section class="lg:col-span-7 border border-blueprint-500/60 bg-blueprint-900/40 p-5" data-purpose="contact-form-section" id="contact">
+      <section class="lg:col-span-7 border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] p-5" data-purpose="contact-form-section" id="contact">
         <div class="flex justify-between items-center text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-4">
           <span>TRANSMITTER UPLINK // COMM CHANNEL 01</span>
           <span class="text-blueprint-500 font-mono">STATUS: DUPLEX RX/TX ONLINE</span>
@@ -1131,12 +1436,39 @@
           </div>
         </form>
       </section>
+      </div>
     </div>
     <!-- END: AcademicAndContactGrid -->
 
     <!-- BEGIN: TitleBlockAndDraftingFooter -->
-    <footer class="border-t-2 border-blueprint-500/80 pt-6 mt-8" data-purpose="architectural-title-block">
-      <div class="grid grid-cols-1 md:grid-cols-12 border-2 border-blueprint-500/80 bg-blueprint-950/90 divide-y md:divide-y-0 md:divide-x-2 divide-blueprint-500/80 text-xs">
+    <footer class="relative overflow-hidden isolate border border-blueprint-500/60 bg-blueprint-900/50 p-4 sm:p-6 mt-8" data-purpose="architectural-title-block">
+      <svg id="footerCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute inset-0 w-full h-full -z-10 pointer-events-none opacity-65">
+        <defs>
+          <pattern id="footerCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#00B4D8" stroke-width="0.6" stroke-opacity="0.08"></line>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1200" height="280" fill="url(#footerCircuitHatch)"></rect>
+        <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
+          <path d="M 120,0 L 120,90 L 190,160 L 1010,160 L 1080,90 L 1080,0" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="85" data-color="#90E0EF"></path>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
+          <path d="M 0,60 L 320,60 L 370,110 L 830,110 L 880,60 L 1200,60" stroke="#00B4D8" stroke-width="1.5" data-pulses="2" data-speed="120"></path>
+          <path d="M 0,230 L 420,230 L 460,190 L 740,190 L 780,230 L 1200,230" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="95" data-color="#34d399" data-reverse=""></path>
+          <path d="M 600,0 L 600,110" stroke="#00B4D8" stroke-width="2" data-pulses="1" data-speed="60" data-color="#fbbf24"></path>
+        </g>
+        <g stroke="#90E0EF" stroke-width="1.3" fill="#061325">
+          <circle cx="24" cy="24" r="9"></circle><circle cx="24" cy="24" r="4"></circle>
+          <circle cx="1176" cy="24" r="9"></circle><circle cx="1176" cy="24" r="4"></circle>
+          <circle cx="24" cy="256" r="9"></circle><circle cx="24" cy="256" r="4"></circle>
+          <circle cx="1176" cy="256" r="9"></circle><circle cx="1176" cy="256" r="4"></circle>
+          <rect x="490" y="138" width="14" height="8"></rect>
+          <rect x="696" y="138" width="14" height="8"></rect>
+        </g>
+        <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
+      </svg>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 border-2 border-blueprint-500/80 bg-blueprint-950/75 backdrop-blur-[3px] divide-y md:divide-y-0 md:divide-x-2 divide-blueprint-500/80 text-xs">
         <!-- Legend / Notes Column -->
         <div class="md:col-span-4 p-4 flex flex-col justify-between">
           <div>
