@@ -348,6 +348,38 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. HEADER MISSION PATCH + 4 PCB SCHEMATICS + LAB 9 & LAB 11 SVGs
   // =========================================================================
   const patchSineWave = document.getElementById('patchSineWave');
+
+  // Hero background circuit: every <path data-pulses="N"> gets N signal pulses that
+  // ride the path's own geometry, so traces can be redrawn without touching this code.
+  //   data-speed   travel speed in SVG units per second (default 90)
+  //   data-color   pulse colour (default: the trace's stroke)
+  //   data-reverse travel from the path's end to its start
+  const heroCircuitMcu = document.getElementById('heroCircuitMcu');
+  const heroCircuitPulseLayer = document.getElementById('heroCircuitPulses');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const heroCircuitTraces = [];
+  if (heroCircuitPulseLayer) {
+    document.querySelectorAll('#heroCircuitBg path[data-pulses]').forEach((trace) => {
+      const length = trace.getTotalLength();
+      const count = Number(trace.dataset.pulses) || 1;
+      const dots = [];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('r', Number(trace.getAttribute('stroke-width')) > 3 ? '3.6' : '2.6');
+        dot.setAttribute('fill', trace.dataset.color || trace.getAttribute('stroke'));
+        heroCircuitPulseLayer.appendChild(dot);
+        dots.push({ el: dot, offset: i / count });
+      }
+      heroCircuitTraces.push({
+        trace,
+        length,
+        dots,
+        speed: Number(trace.dataset.speed) || 90,
+        reverse: trace.hasAttribute('data-reverse'),
+        phase: Math.random(), // stagger traces so pulses don't leave in lockstep
+      });
+    });
+  }
   const pcb1Pulse = document.getElementById('pcb1Pulse');
   const pcb1ReturnPulse = document.getElementById('pcb1ReturnPulse');
   const pcb1Svg = document.getElementById('pcb1Svg');
@@ -454,6 +486,21 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateSvgAnimations(t, dt) {
+    // Hero background circuit pulses
+    heroCircuitTraces.forEach((c) => {
+      c.phase = (c.phase + (dt * c.speed) / c.length) % 1;
+      c.dots.forEach(({ el, offset }) => {
+        const u = (c.phase + offset) % 1;
+        const p = c.trace.getPointAtLength((c.reverse ? 1 - u : u) * c.length);
+        el.setAttribute('cx', p.x.toFixed(1));
+        el.setAttribute('cy', p.y.toFixed(1));
+      });
+    });
+    if (heroCircuitMcu) {
+      const glow = 0.1 + 0.1 * Math.max(0, Math.sin(t * 4));
+      heroCircuitMcu.setAttribute('fill', `rgba(0,180,216,${glow.toFixed(2)})`);
+    }
+
     // Mission patch oscillating sine
     if (patchSineWave) {
       const pts = [];
