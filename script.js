@@ -1,69 +1,902 @@
-// Dark mode toggle
-const themeToggle = document.getElementById('themeToggle');
-const body = document.body;
+document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Check for saved theme preference or default to dark mode
-const currentTheme = localStorage.getItem('theme') || 'dark';
-if (currentTheme === 'light') {
-    body.classList.add('light-mode');
-}
+  // =========================================================================
+  // 1. PDF MODAL VIEWER
+  // =========================================================================
+  const modal = document.getElementById('pdfModal');
+  const pdfFrame = document.getElementById('pdfFrame');
+  const pdfTitle = document.getElementById('pdfModalTitle');
+  const pdfExternalLink = document.getElementById('pdfExternalLink');
+  const closeBtn = document.getElementById('closePdfModal');
+  const pdfTriggers = document.querySelectorAll('.pdf-trigger');
 
-themeToggle.addEventListener('click', function() {
-    body.classList.toggle('light-mode');
-    
-    // Save the preference
-    const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
-    localStorage.setItem('theme', theme);
-});
+  function openPdfModal(url, title) {
+    if (!modal || !pdfFrame) return;
+    pdfFrame.src = url;
+    if (pdfTitle) pdfTitle.textContent = title || 'DOCUMENT SCHEMATIC VIEWER';
+    if (pdfExternalLink) pdfExternalLink.href = url;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
 
-// PDF Modal functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const modal = document.getElementById('pdfModal');
-    const pdfFrame = document.getElementById('pdfFrame');
-    const closeBtn = document.querySelector('.close');
-    const linkBtns = document.querySelectorAll('.link-btn');
+  function closePdfModal() {
+    if (!modal || !pdfFrame) return;
+    modal.classList.add('hidden');
+    pdfFrame.src = '';
+    document.body.style.overflow = '';
+  }
 
-    // Open PDF in modal when link is clicked
-    linkBtns.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const pdfUrl = this.getAttribute('href');
-            pdfFrame.src = pdfUrl;
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
+  pdfTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      const url = trigger.getAttribute('href');
+      const title = trigger.getAttribute('data-pdf-title') || trigger.textContent.trim();
+      openPdfModal(url, title);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closePdfModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePdfModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closePdfModal();
+    }
+  });
+
+  // =========================================================================
+  // 2. CONTACT FORM MAILTO UPLINK & COPY EMAIL
+  // =========================================================================
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('utkarshm0101@gmail.com');
+        copyEmailBtn.textContent = 'COPIED ✓';
+        copyEmailBtn.classList.add('text-emerald-300', 'border-emerald-400');
+        setTimeout(() => {
+          copyEmailBtn.textContent = 'COPY';
+          copyEmailBtn.classList.remove('text-emerald-300', 'border-emerald-400');
+        }, 1800);
+      } catch {
+        copyEmailBtn.textContent = 'utkarshm0101@gmail.com';
+      }
+    });
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName')?.value.trim() || '';
+      const topic = document.getElementById('inquiryTopic')?.value.trim() || 'Portfolio Inquiry';
+      const message = document.getElementById('senderMessage')?.value.trim() || '';
+
+      const subject = encodeURIComponent(`[Portfolio] ${topic} - ${name}`);
+      const body = encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${message}`);
+      window.location.href = `mailto:utkarshm0101@gmail.com?subject=${subject}&body=${body}`;
+
+      if (formStatus) {
+        formStatus.textContent = 'UPLINK INITIATED // OPENING EMAIL CLIENT TO utkarshm0101@gmail.com';
+        formStatus.classList.remove('text-blueprint-300/70');
+        formStatus.classList.add('text-emerald-400');
+      }
+    });
+  }
+
+  // =========================================================================
+  // 3. DRAFTING SHEET COORDINATE RULER & SCROLLSPY NAVIGATION
+  // =========================================================================
+  const sheet = document.getElementById('masterDraftingSheet');
+  const rulerTicks = Array.from(document.querySelectorAll('#topRulerTicks span'));
+  const cursorTelemetry = document.getElementById('cursorTelemetry');
+
+  if (sheet && rulerTicks.length > 0 && cursorTelemetry) {
+    sheet.addEventListener('mousemove', (e) => {
+      const rect = sheet.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const activeIdx = Math.min(rulerTicks.length - 1, Math.floor(relX * rulerTicks.length));
+
+      rulerTicks.forEach((tick, idx) => {
+        tick.classList.toggle('ruler-tick-active', idx === activeIdx);
+      });
+
+      const mmX = Math.round(relX * 1000);
+      const mmY = Math.round(relY * 1000);
+      cursorTelemetry.textContent = `X:${String(mmX).padStart(3, '0')} Y:${String(mmY).padStart(3, '0')} | 1:1`;
+    });
+
+    sheet.addEventListener('mouseleave', () => {
+      rulerTicks.forEach((tick) => tick.classList.remove('ruler-tick-active'));
+      cursorTelemetry.textContent = 'SCALE: 1.0:1.0';
+    });
+  }
+
+  const navLinks = Array.from(document.querySelectorAll('#blueprintNav .nav-link'));
+  const observedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navLinks.forEach((link) => {
+            link.classList.toggle('nav-active', link.getAttribute('href') === id);
+          });
         });
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+    );
+    observedSections.forEach((sec) => observer.observe(sec));
+  }
+
+  // =========================================================================
+  // 4. CANVAS HELPER (HiDPI Crisp Rendering)
+  // =========================================================================
+  function fitCanvas(canvas) {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: rect.width, h: rect.height };
+  }
+
+  // =========================================================================
+  // 5. HERO REAL-TIME ANALYTIC OSCILLOSCOPE
+  // =========================================================================
+  const heroCanvas = document.getElementById('heroWaveformCanvas');
+  const heroReadout = document.getElementById('heroScopeReadout');
+  const injectTransientBtn = document.getElementById('injectTransientBtn');
+  const toggleHeroScopeBtn = document.getElementById('toggleHeroScopeBtn');
+
+  const heroState = {
+    running: true,
+    hoverX: null,
+    transientEnergy: 0,
+    transientOrigin: 0.35,
+    lastAutoPulse: 0,
+    phase: 0,
+  };
+
+  function triggerHeroTransient(originNorm = 0.25 + Math.random() * 0.4) {
+    heroState.transientEnergy = 1.0;
+    heroState.transientOrigin = originNorm;
+  }
+
+  if (injectTransientBtn) {
+    injectTransientBtn.addEventListener('click', () => triggerHeroTransient(0.28));
+  }
+
+  if (toggleHeroScopeBtn) {
+    toggleHeroScopeBtn.addEventListener('click', () => {
+      heroState.running = !heroState.running;
+      toggleHeroScopeBtn.textContent = heroState.running ? 'RUN' : 'HOLD';
+      toggleHeroScopeBtn.classList.toggle('text-emerald-300', heroState.running);
+      toggleHeroScopeBtn.classList.toggle('border-emerald-400/60', heroState.running);
+      toggleHeroScopeBtn.classList.toggle('text-amber-300', !heroState.running);
+      toggleHeroScopeBtn.classList.toggle('border-amber-400/60', !heroState.running);
+    });
+  }
+
+  if (heroCanvas) {
+    heroCanvas.addEventListener('mousemove', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      heroState.hoverX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    });
+    heroCanvas.addEventListener('mouseleave', () => {
+      heroState.hoverX = null;
+    });
+    heroCanvas.addEventListener('click', (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      const xNorm = Math.max(0.05, Math.min(0.9, (e.clientX - rect.left) / rect.width));
+      triggerHeroTransient(xNorm);
+    });
+  }
+
+  function evalHeroSignals(xNorm, t) {
+    // Natural multi-harmonic carrier + organic slow amplitude breathing
+    const envelope = 0.78 + 0.22 * Math.sin(xNorm * 4.2 - t * 0.9);
+    const refY =
+      0.56 * Math.sin(xNorm * Math.PI * 10 - t * 2.2) +
+      0.16 * Math.sin(xNorm * Math.PI * 20 - t * 3.4);
+
+    // Active PDN / Return-path signal with subtle harmonic ripple + transient ringing
+    let activeY =
+      envelope *
+      (0.58 * Math.sin(xNorm * Math.PI * 8 - t * 3.1) +
+        0.22 * Math.sin(xNorm * Math.PI * 16 - t * 5.2 + 0.6) +
+        0.09 * Math.cos(xNorm * Math.PI * 24 - t * 7.0));
+
+    if (heroState.transientEnergy > 0.01 && xNorm >= heroState.transientOrigin) {
+      const dx = xNorm - heroState.transientOrigin;
+      const damp = Math.exp(-dx * 11.5) * heroState.transientEnergy;
+      activeY += damp * 0.85 * Math.sin(dx * 55 - t * 14);
+    }
+
+    return { refY, activeY };
+  }
+
+  function drawHeroScope(t, dt) {
+    if (!heroCanvas) return;
+    const info = fitCanvas(heroCanvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    const midY = h / 2;
+    const amp = h * 0.34;
+
+    if (heroState.running) {
+      heroState.phase += dt * 1.15;
+      heroState.transientEnergy *= Math.pow(0.28, dt);
+      if (t - heroState.lastAutoPulse > 5.5) {
+        heroState.lastAutoPulse = t;
+        heroState.transientEnergy = Math.max(heroState.transientEnergy, 0.55);
+        heroState.transientOrigin = 0.22 + 0.35 * ((Math.sin(t) + 1) * 0.5);
+      }
+    }
+
+    const p = heroState.phase;
+    ctx.clearRect(0, 0, w, h);
+
+    // Scope graticule grid
+    ctx.strokeStyle = 'rgba(0, 180, 216, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 3]);
+    [0.2, 0.5, 0.8].forEach((row) => {
+      const y = Math.round(h * row) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    });
+    for (let i = 1; i < 10; i++) {
+      const x = Math.round((w * i) / 10) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    const steps = Math.max(140, Math.floor(w / 3));
+
+    // Reference wave
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(202, 240, 248, 0.34)';
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i <= steps; i++) {
+      const xNorm = i / steps;
+      const { refY } = evalHeroSignals(xNorm, p);
+      const x = xNorm * w;
+      const y = midY - refY * amp;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Primary oscillating signal with soft glow
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 180, 216, 0.65)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 2;
+    let minY = 1;
+    let maxY = -1;
+    for (let i = 0; i <= steps; i++) {
+      const xNorm = i / steps;
+      const { activeY } = evalHeroSignals(xNorm, p);
+      if (activeY < minY) minY = activeY;
+      if (activeY > maxY) maxY = activeY;
+      const x = xNorm * w;
+      const y = midY - activeY * amp;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Hover crosshair & live voltage readout
+    if (heroState.hoverX !== null) {
+      const hx = heroState.hoverX * w;
+      const { activeY } = evalHeroSignals(heroState.hoverX, p);
+      const hy = midY - activeY * amp;
+
+      ctx.strokeStyle = 'rgba(144, 224, 239, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath();
+      ctx.moveTo(hx, 0);
+      ctx.lineTo(hx, h);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#CAF0F8';
+      ctx.beginPath();
+      ctx.arc(hx, hy, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      const ns = (heroState.hoverX * 50).toFixed(1);
+      const mv = (activeY * 900).toFixed(0);
+      if (heroReadout) {
+        heroReadout.textContent = `t: ${ns}ns | V: ${mv}mV`;
+      }
+    } else if (heroReadout) {
+      const vpp = ((maxY - minY) * 1.15).toFixed(2);
+      heroReadout.textContent = `Vpp: ${vpp}V | ${heroState.running ? 'PROBE: KEYSIGHT LOCK' : 'HOLD'}`;
+    }
+  }
+
+  // =========================================================================
+  // 6. HEADER MISSION PATCH + 4 PCB SCHEMATICS + LAB 9 & LAB 11 SVGs
+  // =========================================================================
+  const patchSineWave = document.getElementById('patchSineWave');
+  const pcb1Pulse = document.getElementById('pcb1Pulse');
+  const pcb1ReturnPulse = document.getElementById('pcb1ReturnPulse');
+  const pcb1Svg = document.getElementById('pcb1Svg');
+  let pcb1Speed = 0.42;
+  if (pcb1Svg) {
+    pcb1Svg.addEventListener('mouseenter', () => { pcb1Speed = 0.85; });
+    pcb1Svg.addEventListener('mouseleave', () => { pcb1Speed = 0.42; });
+  }
+
+  const pcb2GoodPulse = document.getElementById('pcb2GoodPulse');
+  const pcb2BadPulse = document.getElementById('pcb2BadPulse');
+  const pcb2GoodScope = document.getElementById('pcb2GoodScope');
+  const pcb2BadScope = document.getElementById('pcb2BadScope');
+  const pcb2Svg = document.getElementById('pcb2Svg');
+  let pcb2RingingBoost = 0;
+  if (pcb2Svg) {
+    pcb2Svg.addEventListener('click', () => { pcb2RingingBoost = 1; });
+  }
+
+  const pcb3UsbP = document.getElementById('pcb3UsbP');
+  const pcb3UsbN = document.getElementById('pcb3UsbN');
+  const pcb3McuBox = document.getElementById('pcb3McuBox');
+  const pcb3Gpios = [
+    document.getElementById('pcb3Gpio0'),
+    document.getElementById('pcb3Gpio1'),
+    document.getElementById('pcb3Gpio2'),
+  ];
+
+  const pcb4L1Sig = document.getElementById('pcb4L1Sig');
+  const pcb4L2Gnd = document.getElementById('pcb4L2Gnd');
+  const pcb4L3Pdn = document.getElementById('pcb4L3Pdn');
+  const pcb4ViaPulse = document.getElementById('pcb4ViaPulse');
+  const pcb4ViaPulse2 = document.getElementById('pcb4ViaPulse2');
+
+  // Lab 9: Cross Talk & Return Planes (clickable Continuous vs Split plane)
+  const lab9Svg = document.getElementById('lab9Svg');
+  const lab9AggWave = document.getElementById('lab9AggWave');
+  const lab9VicWave = document.getElementById('lab9VicWave');
+  const lab9ReturnBridge = document.getElementById('lab9ReturnBridge');
+  const lab9ReturnCarrier = document.getElementById('lab9ReturnCarrier');
+  const lab9PlaneLabel = document.getElementById('lab9PlaneLabel');
+  const lab9Caption = document.getElementById('lab9Caption');
+  let lab9SplitPlane = false;
+
+  if (lab9Svg) {
+    lab9Svg.addEventListener('click', () => {
+      lab9SplitPlane = !lab9SplitPlane;
+      if (lab9ReturnBridge) {
+        lab9ReturnBridge.setAttribute('opacity', lab9SplitPlane ? '0.08' : '1');
+      }
+      if (lab9PlaneLabel) {
+        lab9PlaneLabel.textContent = lab9SplitPlane ? 'SPLIT PLANE (HIGH NOISE)' : 'CONTINUOUS RETURN';
+        lab9PlaneLabel.setAttribute('fill', lab9SplitPlane ? '#f87171' : '#90E0EF');
+      }
+      if (lab9Caption) {
+        lab9Caption.textContent = lab9SplitPlane
+          ? 'FIG 3.3: SPLIT RETURN PLANE — SEVERE CROSSTALK SPIKE (CLICK TO FIX)'
+          : 'FIG 3.3: LIVE CROSSTALK COUPLING (CLICK: TOGGLE SPLIT PLANE)';
+      }
+    });
+  }
+
+  // Lab 11 & 12: Trace Resistance & Current Step
+  const lab11Svg = document.getElementById('lab11Svg');
+  const lab11Trace = document.getElementById('lab11Trace');
+  const lab11Carriers = Array.from(document.querySelectorAll('.lab11-carrier'));
+  const lab11ForceText = document.getElementById('lab11ForceText');
+  const lab11SenseText = document.getElementById('lab11SenseText');
+  const lab11CurrentSteps = [1.0, 2.0, 3.5, 5.0];
+  let lab11StepIdx = 1;
+
+  function applyLab11Step() {
+    const amps = lab11CurrentSteps[lab11StepIdx];
+    const rMilliohm = 14.2 + (amps - 1) * 0.45; // slight self-heating TCR
+    const vSenseMv = (amps * rMilliohm).toFixed(1);
+    if (lab11ForceText) lab11ForceText.textContent = `I_FORCE: ${amps.toFixed(1)} A`;
+    if (lab11SenseText) lab11SenseText.textContent = `V_SENSE: ${vSenseMv} mV`;
+    if (lab11Trace) {
+      const hot = amps >= 5.0;
+      const warm = amps >= 3.5 && amps < 5.0;
+      lab11Trace.setAttribute('stroke', hot ? '#f87171' : warm ? '#fbbf24' : '#00B4D8');
+      lab11Trace.setAttribute(
+        'fill',
+        hot ? 'rgba(248,113,113,0.28)' : warm ? 'rgba(251,191,36,0.24)' : 'rgba(0,180,216,0.22)'
+      );
+    }
+  }
+  if (lab11Svg) {
+    lab11Svg.addEventListener('click', () => {
+      lab11StepIdx = (lab11StepIdx + 1) % lab11CurrentSteps.length;
+      applyLab11Step();
+    });
+    applyLab11Step();
+  }
+
+  function lerpPoint(pts, u) {
+    const segCount = pts.length - 1;
+    const scaled = Math.max(0, Math.min(segCount - 0.0001, u * segCount));
+    const idx = Math.floor(scaled);
+    const frac = scaled - idx;
+    const [x1, y1] = pts[idx];
+    const [x2, y2] = pts[idx + 1];
+    return [x1 + (x2 - x1) * frac, y1 + (y2 - y1) * frac];
+  }
+
+  function updateSvgAnimations(t, dt) {
+    // Mission patch oscillating sine
+    if (patchSineWave) {
+      const pts = [];
+      for (let x = 18; x <= 88; x += 3.5) {
+        const u = (x - 18) / 70;
+        const env = Math.sin(u * Math.PI);
+        const y = 50 - env * 18 * Math.sin(u * Math.PI * 3.5 - t * 3.2);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      patchSineWave.setAttribute('d', `M ${pts.join(' L ')}`);
+    }
+
+    // PCB 1: Trace pulse & return pulse
+    const u1 = (t * pcb1Speed) % 1;
+    if (pcb1Pulse) {
+      const [px, py] = lerpPoint([[99, 45], [145, 45], [165, 28], [225, 28]], u1);
+      pcb1Pulse.setAttribute('cx', px.toFixed(1));
+      pcb1Pulse.setAttribute('cy', py.toFixed(1));
+    }
+    if (pcb1ReturnPulse) {
+      const [rx, ry] = lerpPoint([[225, 62], [152, 62], [138, 53], [99, 53]], u1);
+      pcb1ReturnPulse.setAttribute('cx', rx.toFixed(1));
+      pcb1ReturnPulse.setAttribute('cy', ry.toFixed(1));
+    }
+
+    // PCB 2: Good vs Bad layout pulse + live ringing scope lines
+    pcb2RingingBoost = Math.max(0, pcb2RingingBoost - dt * 0.5);
+    const u2 = (t * 0.55) % 1;
+    if (pcb2GoodPulse) {
+      pcb2GoodPulse.setAttribute('cx', (66 + u2 * 66).toFixed(1));
+    }
+    if (pcb2BadPulse) {
+      const [bx, by] = lerpPoint([[204, 32], [235, 16], [262, 48], [236, 52], [278, 32]], u2);
+      pcb2BadPulse.setAttribute('cx', bx.toFixed(1));
+      pcb2BadPulse.setAttribute('cy', by.toFixed(1));
+    }
+    if (pcb2GoodScope) {
+      const pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const x = 68 + (i / 24) * 64;
+        const step = i / 24 > 0.2 ? -6 : 0;
+        const tiny = i / 24 > 0.2 ? Math.exp(-(i / 24 - 0.2) * 18) * 1.4 * Math.sin(i * 1.8 - t * 6) : 0;
+        pts.push(`${x.toFixed(1)},${(67 + step + tiny).toFixed(1)}`);
+      }
+      pcb2GoodScope.setAttribute('d', `M ${pts.join(' L ')}`);
+    }
+    if (pcb2BadScope) {
+      const pts = [];
+      const boost = 1 + pcb2RingingBoost * 0.6;
+      for (let i = 0; i <= 32; i++) {
+        const x = 204 + (i / 32) * 74;
+        const u = i / 32;
+        const ring = u > 0.18 ? Math.exp(-(u - 0.18) * 4.5) * 9 * boost * Math.sin((u - 0.18) * 34 - t * 7) : 0;
+        const step = u > 0.18 ? -6 : 0;
+        pts.push(`${x.toFixed(1)},${(67 + step + ring).toFixed(1)}`);
+      }
+      pcb2BadScope.setAttribute('d', `M ${pts.join(' L ')}`);
+    }
+
+    // PCB 3: USB D+/D- differential packets & GPIO activity
+    const u3 = (t * 0.75) % 1;
+    if (pcb3UsbP && pcb3UsbN) {
+      const ux = 56 + u3 * 58;
+      pcb3UsbP.setAttribute('cx', ux.toFixed(1));
+      pcb3UsbN.setAttribute('cx', (56 + ((u3 + 0.15) % 1) * 58).toFixed(1));
+    }
+    if (pcb3McuBox) {
+      const pulse = 0.12 + 0.1 * Math.max(0, Math.sin(t * 5));
+      pcb3McuBox.setAttribute('fill', `rgba(0,180,216,${pulse.toFixed(2)})`);
+    }
+    pcb3Gpios.forEach((pin, idx) => {
+      if (!pin) return;
+      const active = Math.sin(t * 4.2 + idx * 2.1) > 0;
+      pin.setAttribute('fill', active ? '#34d399' : '#134074');
+      pin.setAttribute('r', active ? '3.4' : '2.4');
     });
 
-    // Close modal when X is clicked
-    closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
-        pdfFrame.src = '';
-        document.body.style.overflow = 'auto';
-    });
+    // PCB 4: Stackup signal, return & via current
+    const u4 = (t * 0.5) % 1;
+    if (pcb4L1Sig) pcb4L1Sig.setAttribute('cx', (35 + u4 * 230).toFixed(1));
+    if (pcb4L2Gnd) pcb4L2Gnd.setAttribute('cx', (265 - u4 * 230).toFixed(1));
+    if (pcb4L3Pdn) pcb4L3Pdn.setAttribute('cx', (35 + ((u4 + 0.45) % 1) * 230).toFixed(1));
+    if (pcb4ViaPulse) pcb4ViaPulse.setAttribute('cy', (22 + ((t * 0.65) % 1) * 48).toFixed(1));
+    if (pcb4ViaPulse2) pcb4ViaPulse2.setAttribute('cy', (70 - ((t * 0.65) % 1) * 48).toFixed(1));
 
-    // Close modal when clicking outside of it
-    window.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            pdfFrame.src = '';
-            document.body.style.overflow = 'auto';
+    // Lab 9: Traveling aggressor pulse & induced victim crosstalk
+    if (lab9AggWave && lab9VicWave) {
+      const pulseX = 25 + ((t * 0.48) % 1) * 250;
+      const aggPts = [];
+      const vicPts = [];
+      for (let x = 25; x <= 275; x += 5) {
+        const dist = x - pulseX;
+        const aggBump = -8 * Math.exp(-(dist * dist) / 140);
+        const splitGain = lab9SplitPlane && x > 130 && x < 175 ? 2.4 : 1.0;
+        const vicSpike =
+          (lab9SplitPlane ? 5.8 : 2.6) *
+          splitGain *
+          Math.exp(-(dist * dist) / 160) *
+          Math.sin(dist * 0.25);
+        aggPts.push(`${x},${(24 + aggBump).toFixed(1)}`);
+        vicPts.push(`${x},${(50 + vicSpike).toFixed(1)}`);
+      }
+      lab9AggWave.setAttribute('d', `M ${aggPts.join(' L ')}`);
+      lab9VicWave.setAttribute('d', `M ${vicPts.join(' L ')}`);
+      if (lab9ReturnCarrier) {
+        const rx = 275 - ((t * 0.48) % 1) * 250;
+        lab9ReturnCarrier.setAttribute('cx', rx.toFixed(1));
+        lab9ReturnCarrier.setAttribute(
+          'cy',
+          lab9SplitPlane && rx > 142 && rx < 158 ? '65' : '75'
+        );
+      }
+    }
+
+    // Lab 11: Current carrier drift speed scales with selected Amperage
+    const amps = lab11CurrentSteps[lab11StepIdx];
+    const speed = 18 + amps * 16;
+    lab11Carriers.forEach((dot, idx) => {
+      const x = 42 + ((t * speed + idx * 55) % 216);
+      dot.setAttribute('cx', x.toFixed(1));
+    });
+  }
+
+  // =========================================================================
+  // 7. LAB CANVAS SCOPES (LAB 1, LAB 5, LAB 18, LAB 21)
+  // =========================================================================
+
+  // --- Lab 1: 555 Timer Dual-Configuration Live Scope ---
+  const lab1Canvas = document.getElementById('lab1Canvas');
+  const lab1Caption = document.getElementById('lab1Caption');
+  let lab1BalancedDuty = false;
+  if (lab1Canvas) {
+    lab1Canvas.addEventListener('click', () => {
+      lab1BalancedDuty = !lab1BalancedDuty;
+      if (lab1Caption) {
+        lab1Caption.textContent = lab1BalancedDuty
+          ? 'FIG 3.1: CONFIG B — 50% SYMMETRIC DUTY (CLICK TO SWITCH)'
+          : 'FIG 3.1: CONFIG A — STANDARD ASTABLE 67% DUTY (CLICK TO SWITCH)';
+      }
+    });
+  }
+
+  function drawLab1Scope(t) {
+    if (!lab1Canvas) return;
+    const info = fitCanvas(lab1Canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const duty = lab1BalancedDuty ? 0.5 : 0.67;
+    const cycles = 3.2;
+    const scroll = t * 0.65;
+    const highY = h * 0.22;
+    const lowY = h * 0.78;
+
+    // Reference ground line
+    ctx.strokeStyle = '#134074';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, lowY);
+    ctx.lineTo(w, lowY);
+    ctx.stroke();
+
+    // RC capacitor charge/discharge curve
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(202, 240, 248, 0.75)';
+    ctx.setLineDash([3, 2]);
+    ctx.lineWidth = 1.2;
+    const steps = 120;
+    for (let i = 0; i <= steps; i++) {
+      const xNorm = i / steps;
+      const phase = ((xNorm * cycles + scroll) % 1 + 1) % 1;
+      let vCap;
+      if (phase < duty) {
+        const u = phase / duty;
+        vCap = 0.33 + 0.34 * (1 - Math.exp(-u * 2.5)) / (1 - Math.exp(-2.5));
+      } else {
+        const u = (phase - duty) / (1 - duty);
+        vCap = 0.67 - 0.34 * (1 - Math.exp(-u * 2.5)) / (1 - Math.exp(-2.5));
+      }
+      const x = xNorm * w;
+      const y = lowY - vCap * (lowY - highY);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Square wave V_OUT
+    ctx.beginPath();
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 1.9;
+    for (let i = 0; i <= steps; i++) {
+      const xNorm = i / steps;
+      const phase = ((xNorm * cycles + scroll) % 1 + 1) % 1;
+      const y = phase < duty ? highY : lowY;
+      const x = xNorm * w;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Live badge text
+    ctx.fillStyle = '#90E0EF';
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.fillText(lab1BalancedDuty ? 'DUTY: 50% | CFG-B' : 'DUTY: 67% | CFG-A', 8, 13);
+  }
+
+  // --- Lab 5: Slammer Voltage Droop & Decoupling Scope ---
+  const lab5Canvas = document.getElementById('lab5Canvas');
+  let lab5PulseAge = 0.2;
+  if (lab5Canvas) {
+    lab5Canvas.addEventListener('click', () => {
+      lab5PulseAge = 0;
+    });
+  }
+
+  function drawLab5Scope(dt) {
+    if (!lab5Canvas) return;
+    const info = fitCanvas(lab5Canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    lab5PulseAge += dt * 0.42;
+    if (lab5PulseAge > 1.45) lab5PulseAge = 0;
+
+    const nominalY = h * 0.28;
+    const triggerX = 0.24;
+
+    // Nominal rail reference
+    ctx.strokeStyle = '#134074';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, nominalY);
+    ctx.lineTo(w, nominalY);
+    ctx.stroke();
+
+    const env = Math.max(0.25, Math.exp(-lab5PulseAge * 0.9));
+    const steps = 130;
+
+    // Undecoupled droop (red dashed)
+    ctx.beginPath();
+    ctx.strokeStyle = '#f87171';
+    ctx.setLineDash([3, 2]);
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      let droop = 0;
+      if (u > triggerX) {
+        const du = u - triggerX;
+        droop = env * (Math.exp(-du * 6.5) * 44 - Math.exp(-du * 12) * 20 * Math.cos(du * 46));
+      }
+      const x = u * w;
+      const y = nominalY + droop;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Decoupled rail (electric cyan)
+    ctx.beginPath();
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 2;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      let droop = 0;
+      if (u > triggerX) {
+        const du = u - triggerX;
+        droop = env * Math.exp(-du * 15) * 11 * Math.sin(du * 35);
+      }
+      const x = u * w;
+      const y = nominalY + droop;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#CAF0F8';
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.fillText('DECOUPLED', w - 70, 14);
+    ctx.fillStyle = '#f87171';
+    ctx.fillText('ΔV DROOP', w - 64, h - 8);
+  }
+
+  // --- Lab 18: Capacitive Turn-On Inrush Surge ---
+  const lab18Canvas = document.getElementById('lab18Canvas');
+  let lab18SurgePhase = 0;
+  if (lab18Canvas) {
+    lab18Canvas.addEventListener('click', () => {
+      lab18SurgePhase = 0;
+    });
+  }
+
+  function drawLab18Scope(dt) {
+    if (!lab18Canvas) return;
+    const info = fitCanvas(lab18Canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    lab18SurgePhase = (lab18SurgePhase + dt * 0.38) % 1.25;
+    const baseY = h * 0.82;
+    const steadyY = h * 0.68;
+    const sweepU = Math.min(1, lab18SurgePhase);
+
+    ctx.strokeStyle = '#134074';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.lineTo(w, baseY);
+    ctx.stroke();
+
+    const triggerU = 0.22;
+    const steps = 120;
+    const maxStep = Math.max(1, Math.floor(sweepU * steps));
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 2;
+    let peakX = 0;
+    let peakY = baseY;
+    for (let i = 0; i <= maxStep; i++) {
+      const u = i / steps;
+      const x = u * w;
+      let y = baseY;
+      if (u > triggerU) {
+        const du = u - triggerU;
+        const surge = Math.min(1, du / 0.035) * Math.exp(-du * 7.5);
+        y = steadyY - surge * (h * 0.56);
+        if (y < peakY) {
+          peakY = y;
+          peakX = x;
         }
-    });
+      }
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
 
-    // Smooth scrolling for navigation links
-    const navLinks = document.querySelectorAll('.nav-menu a');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
+    if (sweepU > triggerU + 0.03) {
+      ctx.fillStyle = '#CAF0F8';
+      ctx.beginPath();
+      ctx.arc(peakX, peakY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText('I_PEAK SURGE', Math.min(w - 86, peakX + 8), Math.max(13, peakY + 4));
+    }
+  }
+
+  // --- Lab 21: Interactive Thevenin Load Sweep ---
+  const lab21Canvas = document.getElementById('lab21Canvas');
+  let lab21HoverU = null;
+  if (lab21Canvas) {
+    lab21Canvas.addEventListener('mousemove', (e) => {
+      const rect = lab21Canvas.getBoundingClientRect();
+      lab21HoverU = Math.max(0, Math.min(1, (e.clientX - rect.left - 34) / (rect.width - 54)));
     });
+    lab21Canvas.addEventListener('mouseleave', () => {
+      lab21HoverU = null;
+    });
+  }
+
+  function drawLab21Scope(t) {
+    if (!lab21Canvas) return;
+    const info = fitCanvas(lab21Canvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const x0 = 34;
+    const x1 = w - 20;
+    const y0 = 18;
+    const y1 = h - 18;
+
+    // Axes
+    ctx.strokeStyle = '#134074';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0 - 4);
+    ctx.lineTo(x0, y1);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+
+    // Load line V_TH -> V_LOADED
+    const vEndY = y1 - (y1 - y0) * 0.25;
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, vEndY);
+    ctx.stroke();
+
+    const sweepU = lab21HoverU !== null ? lab21HoverU : 0.5 + 0.45 * Math.sin(t * 1.15);
+    const dotX = x0 + sweepU * (x1 - x0);
+    const dotY = y0 + sweepU * (vEndY - y0);
+
+    // Drop lines
+    ctx.strokeStyle = 'rgba(144, 224, 239, 0.35)';
+    ctx.setLineDash([2, 2]);
+    ctx.beginPath();
+    ctx.moveTo(dotX, dotY);
+    ctx.lineTo(dotX, y1);
+    ctx.moveTo(x0, dotY);
+    ctx.lineTo(dotX, dotY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#CAF0F8';
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    const iMa = (sweepU * 500).toFixed(0);
+    const vDut = (5.0 - sweepU * 1.15).toFixed(2);
+    ctx.fillStyle = '#90E0EF';
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.fillText(`I_LOAD:${iMa}mA  V_DUT:${vDut}V`, x0 + 8, 13);
+  }
+
+  // =========================================================================
+  // 8. UNIFIED 60FPS ANIMATION LOOP
+  // =========================================================================
+  let lastTs = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const t = now / 1000;
+
+    drawHeroScope(t, dt);
+    updateSvgAnimations(t, dt);
+    drawLab1Scope(t);
+    drawLab5Scope(dt);
+    drawLab18Scope(dt);
+    drawLab21Scope(t);
+
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Render initial frame immediately, then animate if motion is allowed
+  tick(performance.now());
 });

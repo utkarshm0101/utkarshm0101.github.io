@@ -1,236 +1,1090 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Utkarsh Mandavilli - Electrical Engineer</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Utkarsh Mandavilli | Electrical Engineering Portfolio - Retro Blueprint &amp; Signal Lab</title>
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blueprint: {
+              950: '#061325', // Deep space border
+              900: '#0B2545', // Primary blueprint canvas
+              800: '#133E68', // Deep Prussian blue
+              700: '#134074', // Architectural mid-cyan
+              500: '#00B4D8', // Electric cyan accent
+              300: '#90E0EF', // Soft cyan drafting highlights
+              100: '#CAF0F8', // Crisp paper highlight
+            }
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Styles for Blueprint Grid Canvas & Drafting Aesthetics -->
+  <style data-purpose="blueprint-grid-styling">
+    /* Architectural Blueprint Grid Pattern */
+    .blueprint-grid {
+      background-color: #0B2545;
+      background-image:
+        linear-gradient(to right, rgba(0, 180, 216, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 216, 0.12) 1px, transparent 1px),
+        linear-gradient(to right, rgba(0, 180, 216, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 216, 0.04) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+      background-position: -1px -1px;
+    }
+
+    /* Subdued crosshair markers for architectural drafting sheet */
+    .crosshair-corner {
+      position: relative;
+    }
+    .crosshair-corner::before {
+      content: '+';
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: rgba(144, 224, 239, 0.45);
+      line-height: 1;
+    }
+
+    /* Blueprint drafting borders with coordinate markers */
+    .blueprint-border-double {
+      border: 2px solid rgba(144, 224, 239, 0.65);
+      outline: 1px dashed rgba(0, 180, 216, 0.35);
+      outline-offset: -7px;
+    }
+
+    /* Monospaced technical table styling */
+    .spec-table th, .spec-table td {
+      border-bottom: 1px solid rgba(0, 180, 216, 0.2);
+      padding: 0.75rem 0.9rem;
+    }
+  </style>
+  <style data-purpose="signal-visualizations">
+    /* Animated Oscilloscope / Carrier Wave Simulation */
+    @keyframes sweepLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes slowOrbit {
+      from { transform: rotate(-30deg); }
+      to { transform: rotate(330deg); }
+    }
+    .sweep-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .sweep-effect::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(0, 180, 216, 0.15) 50%, transparent 100%);
+      animation: sweepLine 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .orbit-spin {
+      transform-origin: 50px 50px;
+      animation: slowOrbit 22s linear infinite;
+    }
+    .nav-active {
+      border-color: #00B4D8 !important;
+      background-color: rgba(19, 62, 104, 0.55) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 12px rgba(0, 180, 216, 0.25);
+    }
+    .ruler-tick-active {
+      color: #00B4D8 !important;
+      text-shadow: 0 0 8px rgba(0, 180, 216, 0.8);
+      font-weight: 700;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep-effect::after, .orbit-spin {
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">Utkarsh Mandavilli</div>
-            <div class="nav-right">
-                <ul class="nav-menu">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </nav>
+<body class="bg-blueprint-950 text-blueprint-100 font-mono antialiased min-h-screen p-2 md:p-6 lg:p-8 selection:bg-blueprint-500 selection:text-blueprint-950">
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="circuit-background"></div>
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1>Electrical Engineer</h1>
-                <p class="hero-quote">Memento Mori. Memento Vivere.</p>
-                <div class="hero-links">
-                    <a href="Utkarsh%20Mandavilli%20-%20Resume.pdf" target="_blank" class="btn btn-primary">Resume</a>
-                    <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" class="btn btn-primary">LinkedIn</a>
-                    <a href="https://github.com/utkarshm0101" target="_blank" class="btn btn-primary">GitHub</a>
-                    <a href="mailto:utkarshm0101@gmail.com" class="btn btn-primary">Email</a>
-                    <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" class="btn btn-primary">Instagram</a>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- BEGIN: MasterDraftingSheet -->
+  <div id="masterDraftingSheet" class="blueprint-grid blueprint-border-double relative max-w-[1720px] mx-auto p-4 sm:p-6 md:p-8 rounded-sm shadow-2xl overflow-hidden" data-purpose="drafting-sheet-canvas">
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="wide-container">
-            <h2>About Me</h2>
-            <div class="about-content">
-                <img src="Ut.JPG" alt="Utkarsh Mandavilli" class="about-image">
-                <p>I am a junior pursuing a BS & MS degree in Electrical Engineering at the University of Colorado-Boulder, where I continue to develop a wide range of technical and soft skills. I have experience with digital and analog electronics, digital and embedded systems, various coding/scripting languages, manufacturing and circuit design and testing. I work year-round for the NASA Colorado Space Grant Consortium for their project teams as a technical lead where we develop and implement engineering solutions to terrestrial and extra-terrestrial problems. I'm also a dedicated member of the CU Ultimate Frisbee team which competes at the Division 1 Level of college sports.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="wide-container">
-            <h2>Lab Projects</h2>
-            
-            <!-- Labs -->
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Lab 1: 555 Timer Comparison</h3>
-                    <p>Comparative analysis of two different 555 timer configurations using the same circuit. Learned to use Keysight Oscilloscopes for signal measurement and analysis.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Lab%201%20-%20ECEN5730.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Lab 5: Voltage Droop & Decoupling Capacitors</h3>
-                    <p>Built a slammer circuit to create switching noise and induce voltage droop on power rails. Studied the effectiveness of decoupling capacitors in mitigating these effects and analyzed the impact of capacitor placement.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Lab%205%20-%20ECEN5730.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Lab 9: Cross Talk & Return Planes</h3>
-                    <p>Investigation of how aggressor signals create noise in victim signal return paths. Demonstrated the critical importance of maintaining continuous return planes for signal integrity in high-speed designs.</p>
-                    <div class="project-links">
-                        <a href="Lab%209%20Report.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Lab 11 & 12: Trace Resistance & Current Limitations</h3>
-                    <p>Measurement of trace resistances using multiple methods to determine the maximum current carrying capacity of PCB traces. Critical for power distribution and thermal management.</p>
-                    <div class="project-links">
-                        <a href="Lab%2011%2612%20Report.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Lab 18: Inrush Currents</h3>
-                    <p>Measurement of inrush currents using differential probing techniques. Analysis of how various load conditions impact current draw from power supplies, essential for power supply design.</p>
-                    <div class="project-links">
-                        <a href="Lab%2018%20Report.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Lab 21: Voltages from Devices Under Test</h3>
-                    <p>Tracking of Thevenin resistance and voltage characteristics of various power sources as load current increases. Important for understanding power source behavior and load regulation.</p>
-                    <div class="project-links">
-                        <a href="Lab%2021%20Report.pdf" target="_blank" class="link-btn">View Report</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Custom PCB Boards -->
-            <h2 style="margin-top: 60px;">Custom PCB Designs</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Board 1: Altium Fundamentals</h3>
-                    <p>Introductory PCB design project developed in Altium Designer to build foundational skills. Includes hands-on experience with surface-mount component (SMC) soldering and layout best practices.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Board%201%20-%20ECEN%205730.pdf" target="_blank" class="link-btn">View Design</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Board 2: Layout Practices Comparison</h3>
-                    <p>Advanced board design featuring a mirrored 555 timer circuit configured to compare good versus bad layout practices. Demonstrates how PCB layout decisions directly impact circuit performance.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Board%202%20-%20ECEN%205730.pdf" target="_blank" class="link-btn">View Design</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Board 3: Custom Arduino Microcontroller</h3>
-                    <p>High-performance custom microcontroller board built in Altium Designer, surpassing commercially available alternatives. Integrates USB functionality with an ATMEGA microcontroller with optimized design.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Board%203%20-%20ECEN%205730.pdf" target="_blank" class="link-btn">View Design</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <h3>Board 4</h3>
-                    <p>Advanced PCB design project demonstrating comprehensive application of design principles learned throughout the course. Features optimized signal integrity, power delivery, and thermal management.</p>
-                    <div class="project-links">
-                        <a href="Utkarsh%20-%20Board%204%20-%20ECEN%205730.pdf" target="_blank" class="link-btn">View Design</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="wide-container">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>PCB Design Tools</h3>
-                    <ul>
-                        <li>Altium Designer (Schematic & Layout)</li>
-                        <li>PCB Layout & Routing</li>
-                        <li>Component Selection & Sourcing</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Signal Integrity & Analysis</h3>
-                    <ul>
-                        <li>Signal Integrity Analysis</li>
-                        <li>Power Delivery Networks</li>
-                        <li>Crosstalk Analysis</li>
-                        <li>Return Path Management</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Measurement & Testing</h3>
-                    <ul>
-                        <li>Keysight Oscilloscope Operation</li>
-                        <li>Differential Probing Techniques</li>
-                        <li>Circuit Measurements & Analysis</li>
-                        <li>Power Supply Characterization</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Hardware Design</h3>
-                    <ul>
-                        <li>Analog & Digital Circuits</li>
-                        <li>Microcontroller Integration</li>
-                        <li>USB Implementation</li>
-                        <li>Power Management</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="wide-container">
-            <h2>Get in Touch</h2>
-            <div class="contact-info">
-                <p><strong>Email:</strong> <a href="mailto:utkarshm0101@gmail.com">utkarshm0101@gmail.com</a></p>
-                <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank">linkedin.com/in/utkarsh-mandavilli</a></p>
-                <p><strong>GitHub:</strong> <a href="https://github.com/utkarshm0101" target="_blank">github.com/utkarshm0101</a></p>
-                <p><strong>Instagram:</strong> <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank">@lowkey_utkarsh</a></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="wide-container">
-            <p>&copy; 2026 Utkarsh Mandavilli. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- PDF Embed Modal -->
-    <div id="pdfModal" class="modal">
-        <span class="close">&times;</span>
-        <div class="modal-content">
-            <iframe id="pdfFrame" src="" width="100%" height="600px"></iframe>
-        </div>
+    <!-- BEGIN: OuterCoordinateRulers -->
+    <div class="flex justify-between items-center text-[10px] tracking-widest text-blueprint-300/60 border-b border-blueprint-500/30 pb-2 mb-4 select-none font-mono gap-2" data-purpose="horizontal-ruler-top">
+      <span class="shrink-0">ZONE [A-01]</span>
+      <div id="topRulerTicks" class="flex space-x-4 sm:space-x-8 overflow-hidden font-mono">
+        <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+        <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
+        <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+        <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+      </div>
+      <span id="cursorTelemetry" class="shrink-0 text-blueprint-300/80">SCALE: 1.0:1.0</span>
     </div>
+    <!-- END: OuterCoordinateRulers -->
 
-    <script src="script.js"></script>
+    <!-- BEGIN: MainHeader -->
+    <header class="border-b-2 border-blueprint-500/50 pb-6 mb-8" data-purpose="mission-header">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <!-- Left: Mission Monogram & Telemetry Identifier -->
+        <div class="flex items-center gap-4">
+          <!-- Aerospace Mission Patch Monogram -->
+          <div class="relative w-16 h-16 shrink-0 border-2 border-blueprint-300 rounded-full flex items-center justify-center bg-blueprint-900/80 shadow-[0_0_15px_rgba(0,180,216,0.3)]">
+            <svg class="w-10 h-10 text-blueprint-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 100 100">
+              <!-- Orbit Ring -->
+              <ellipse class="orbit-spin" cx="50" cy="50" rx="42" ry="18" stroke-dasharray="3 2"></ellipse>
+              <!-- Live Sine Signal Pulse -->
+              <path id="patchSineWave" d="M 18,50 Q 30,22 42,50 T 66,50 T 88,50" stroke="#90E0EF" stroke-width="2.4"></path>
+              <!-- Center Vector Node -->
+              <circle cx="50" cy="50" fill="#00B4D8" r="3.5" stroke="white" stroke-width="1.5"></circle>
+            </svg>
+            <span class="absolute -bottom-2 px-1.5 text-[9px] bg-blueprint-900 border border-blueprint-500/60 font-bold uppercase text-blueprint-300 tracking-tighter">UM-01</span>
+          </div>
+
+          <!-- Title & Department Subtext -->
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs uppercase tracking-widest text-blueprint-300/80">LAB TRANSMISSION // MEMENTO MORI. MEMENTO VIVERE.</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-sans font-bold tracking-tight text-white uppercase mt-0.5">
+              UTKARSH MANDAVILLI <span class="font-light text-blueprint-500">//</span> BS &amp; MS EE
+            </h1>
+            <p class="text-xs text-blueprint-300 tracking-wider uppercase">
+              CU BOULDER • NASA COSGC TECHNICAL LEAD • PCB DESIGN &amp; SIGNAL INTEGRITY
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Technical Specification Header Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+            <span class="block text-[9px] text-blueprint-300 uppercase">INSTITUTION</span>
+            <span class="font-bold text-white">CU BOULDER</span>
+          </div>
+          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+            <span class="block text-[9px] text-blueprint-300 uppercase">DEGREE TRACK</span>
+            <span class="font-bold text-white">BS &amp; MS EE</span>
+          </div>
+          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+            <span class="block text-[9px] text-blueprint-300 uppercase">SPACE LAB</span>
+            <span class="font-bold text-blueprint-500">NASA COSGC</span>
+          </div>
+          <div class="border border-blueprint-500/40 bg-blueprint-800/40 p-2">
+            <span class="block text-[9px] text-blueprint-300 uppercase">ATHLETICS</span>
+            <span class="font-bold text-emerald-300">D1 ULTIMATE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revision Index Nav Bar -->
+      <nav id="blueprintNav" class="mt-6 pt-4 border-t border-dashed border-blueprint-500/40 flex flex-wrap items-center gap-2 text-xs" data-purpose="revision-navigation">
+        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2 nav-active" href="#about">
+          <span class="text-blueprint-500">§01</span> <span>ABOUT &amp; TELEMETRY</span>
+        </a>
+        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#pcb-designs">
+          <span class="text-blueprint-500">§02</span> <span>CUSTOM PCB DESIGNS</span>
+        </a>
+        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#labs">
+          <span class="text-blueprint-500">§03</span> <span>LAB PROJECTS</span>
+        </a>
+        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#skills">
+          <span class="text-blueprint-500">§04</span> <span>SKILLS MATRIX</span>
+        </a>
+        <a class="nav-link border border-blueprint-500/50 hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#contact">
+          <span class="text-blueprint-500">§05</span> <span>COMM LINK</span>
+        </a>
+        <div class="ml-auto flex items-center text-[11px] text-blueprint-300/70 italic px-2">
+          <span>COORDINATE MAPPING: LAT 40.0076° N, LON 105.2659° W [BOULDER, CO]</span>
+        </div>
+      </nav>
+    </header>
+    <!-- END: MainHeader -->
+
+    <!-- BEGIN: HeroAndAboutSection -->
+    <section class="mb-12 border border-blueprint-500/60 bg-blueprint-900/60 relative p-4 md:p-6" data-purpose="hero-schematic" id="about">
+      <!-- Watermark Corner Notation -->
+      <div class="absolute top-2 right-3 text-[10px] text-blueprint-300/40 tracking-widest pointer-events-none">
+        FIG. 1.0 - OPERATOR PROFILE &amp; HARDWARE ARCHITECTURE
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
+        <!-- Hero Blueprint Graphic Frame (Ut.JPG) -->
+        <div class="xl:col-span-6 relative group">
+          <div class="border-2 border-blueprint-500/70 p-1 bg-blueprint-950/70 shadow-lg relative overflow-hidden sweep-effect">
+            <img alt="Utkarsh Mandavilli competing with the CU Ultimate Frisbee team" class="w-full h-[320px] sm:h-[400px] object-cover object-top border border-blueprint-500/30 filter contrast-110" src="Ut.JPG" />
+            <!-- Visual Calibration Crosshairs overlay -->
+            <div class="absolute top-4 left-4 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-blueprint-300">
+              SUBJECT: UTKARSH MANDAVILLI // CU BOULDER
+            </div>
+            <div class="absolute bottom-4 right-4 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-emerald-300">
+              ACTIVE: NASA COSGC • D1 ULTIMATE
+            </div>
+          </div>
+          <div class="text-[10px] text-blueprint-300/70 mt-1.5 flex flex-wrap justify-between gap-2">
+            <span>IMAGE REF: Ut.JPG // FIELD CAPTURE: CU ULTIMATE FRISBEE (D1)</span>
+            <span>ASPECT LOCK: CALIBRATED</span>
+          </div>
+        </div>
+
+        <!-- Engineering Statement, Bio, Links & Telemetry Metrics -->
+        <div class="xl:col-span-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="inline-block px-2.5 py-1 text-[10px] tracking-wider uppercase font-bold bg-blueprint-800 text-blueprint-300 border border-blueprint-500 mb-3">
+              SYSTEM ARCHITECTURE // ABOUT ME
+            </div>
+            <h2 class="text-2xl lg:text-3xl font-sans font-bold uppercase text-white tracking-wide leading-tight">
+              Electrical Engineer <span class="text-blueprint-500 font-light">//</span> Hardware, Signal Integrity &amp; Space Systems
+            </h2>
+            <p class="text-xs text-blueprint-300 italic mt-1 tracking-wider">
+              "Memento Mori. Memento Vivere."
+            </p>
+            <p class="text-sm text-blueprint-100/90 leading-relaxed mt-3">
+              I am a junior pursuing a BS &amp; MS degree in Electrical Engineering at the University of Colorado-Boulder, where I continue to develop a wide range of technical and soft skills. I have experience with digital and analog electronics, digital and embedded systems, various coding/scripting languages, manufacturing and circuit design and testing. I work year-round for the NASA Colorado Space Grant Consortium for their project teams as a technical lead where we develop and implement engineering solutions to terrestrial and extra-terrestrial problems. I'm also a dedicated member of the CU Ultimate Frisbee team which competes at the Division 1 Level of college sports.
+            </p>
+          </div>
+
+          <!-- Primary Uplink Action Buttons (from original Hero) -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <a href="Utkarsh%20Mandavilli%20-%20Resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger border-2 border-blueprint-500 hover:border-blueprint-300 bg-blueprint-800 hover:bg-blueprint-500/30 text-white px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-150 shadow-[0_0_10px_rgba(0,180,216,0.2)]">
+              RESUME [PDF] →
+            </a>
+            <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+              LINKEDIN
+            </a>
+            <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+              GITHUB
+            </a>
+            <a href="mailto:utkarshm0101@gmail.com" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+              EMAIL
+            </a>
+            <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+              INSTAGRAM
+            </a>
+          </div>
+
+          <!-- Gauges & Telemetry Readouts -->
+          <div class="grid grid-cols-3 gap-3 border-t border-b border-blueprint-500/40 py-4">
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+              <span class="text-[10px] text-blueprint-300 block">CUSTOM PCBS</span>
+              <span class="text-xl font-bold text-white">04 BOARDS</span>
+              <span class="text-[9px] text-emerald-400 block mt-0.5">Altium Designer</span>
+            </div>
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+              <span class="text-[10px] text-blueprint-300 block">LAB STUDIES</span>
+              <span class="text-xl font-bold text-blueprint-500">06 REPORTS</span>
+              <span class="text-[9px] text-blueprint-300 block mt-0.5">ECEN 5730 SI/PDN</span>
+            </div>
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+              <span class="text-[10px] text-blueprint-300 block">SPACE GRANT</span>
+              <span class="text-xl font-bold text-white">TECH LEAD</span>
+              <span class="text-[9px] text-blueprint-300 block mt-0.5">NASA COSGC</span>
+            </div>
+          </div>
+
+          <!-- Live Signal Representation Oscilloscope (PDN Decoupling & Return Path Integrity) -->
+          <div class="border border-blueprint-500/40 p-3 bg-blueprint-950/60" id="heroWaveformBox">
+            <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] text-blueprint-300 mb-2">
+              <span>REAL-TIME ANALYTIC WAVEFORM: PDN DECOUPLING &amp; RETURN PATH INTEGRITY</span>
+              <div class="flex items-center gap-2">
+                <span id="heroScopeReadout" class="text-blueprint-100/80 font-mono">Vpp: 1.80V | LIVE</span>
+                <button id="injectTransientBtn" type="button" class="border border-blueprint-500/70 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
+                  INJECT TRANSIENT
+                </button>
+                <button id="toggleHeroScopeBtn" type="button" class="border border-emerald-400/60 hover:bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
+                  RUN
+                </button>
+              </div>
+            </div>
+            <div class="relative w-full h-20 border border-blueprint-500/20 bg-blueprint-950/80 overflow-hidden">
+              <canvas id="heroWaveformCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: HeroAndAboutSection -->
+
+    <!-- BEGIN: CustomPCBDesignsSection -->
+    <section class="mb-12" data-purpose="custom-pcb-designs" id="pcb-designs">
+      <!-- Section Header with Technical Division Rule -->
+      <div class="flex items-center gap-4 mb-6">
+        <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
+          <span class="w-3 h-3 bg-blueprint-500 inline-block"></span>
+          CUSTOM PCB DESIGNS // ALTIUM HARDWARE FABRICATION
+        </h2>
+        <div class="flex-grow h-px bg-blueprint-500/40"></div>
+        <span class="text-xs text-blueprint-300">DOC-INDEX: ECEN-5730-PCB</span>
+      </div>
+
+      <!-- 4 Custom Boards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Board 1: Altium Fundamentals -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-01">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>PROJECT CODE: PCB-ECEN-01</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">ALTIUM / SMC</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Board 1: Altium Fundamentals
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Foundational Schematic Capture, PCB Layout &amp; SMC Soldering
+            </p>
+            <!-- Vector Schematic Diagram -->
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="pcb1Svg" class="w-full h-24 stroke-blueprint-300 cursor-pointer" fill="none" viewBox="0 0 300 90" preserveAspectRatio="xMidYMid meet">
+                <rect x="25" y="12" width="250" height="66" rx="3" stroke="#134074" stroke-dasharray="3 2"></rect>
+                <!-- SMD Pads -->
+                <rect id="pcb1PadA" x="55" y="32" width="14" height="26" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <rect id="pcb1PadB" x="85" y="32" width="14" height="26" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <rect x="66" y="37" width="22" height="16" fill="rgba(0,180,216,0.22)" stroke="#CAF0F8" stroke-width="1"></rect>
+                <!-- Trace Routing -->
+                <path id="pcb1SigPath" d="M 99,45 L 145,45 L 165,28 L 225,28" stroke="#00B4D8" stroke-width="1.6"></path>
+                <path d="M 55,45 L 36,45" stroke="currentColor"></path>
+                <circle cx="230" cy="28" r="4.5" fill="#00B4D8" stroke="#CAF0F8"></circle>
+                <circle cx="230" cy="62" r="4.5" stroke="#CAF0F8"></circle>
+                <path id="pcb1GndPath" d="M 99,53 L 138,53 L 152,62 L 225,62" stroke="currentColor" stroke-width="1.2"></path>
+                <!-- Animated Signal Packet -->
+                <circle id="pcb1Pulse" cx="99" cy="45" r="3.2" fill="#CAF0F8"></circle>
+                <circle id="pcb1ReturnPulse" cx="225" cy="62" r="2.4" fill="#34d399"></circle>
+                <text fill="#90E0EF" font-family="monospace" font-size="8" x="172" y="21">SMD → VIA</text>
+                <text fill="#90E0EF" font-family="monospace" font-size="8" x="172" y="73">GND RETURN</text>
+              </svg>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 2.1: LIVE SURFACE-MOUNT SIGNAL TRACE &amp; RETURN</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Introductory PCB design project developed in Altium Designer to build foundational skills. Includes hands-on experience with surface-mount component (SMC) soldering and layout best practices.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">EDA: <strong class="text-white">Altium Designer</strong></span>
+            <a href="Utkarsh%20-%20Board%201%20-%20ECEN%205730.pdf" target="_blank" data-pdf-title="Board 1: Altium Fundamentals" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW DESIGN [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Board 2: Layout Practices Comparison -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-02">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>PROJECT CODE: PCB-ECEN-02</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">SI COMPARISON</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Board 2: Layout Practices Comparison
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Mirrored 555 Timer Circuit • Good vs. Bad Layout Benchmarking
+            </p>
+            <!-- Vector Schematic Diagram -->
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="pcb2Svg" class="w-full h-24 stroke-blueprint-300 cursor-pointer" fill="none" viewBox="0 0 300 90">
+                <!-- Divider -->
+                <line x1="150" y1="8" x2="150" y2="82" stroke="#134074" stroke-dasharray="3 2"></line>
+                <!-- Left: Good Layout -->
+                <rect x="28" y="20" width="38" height="28" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <text fill="#CAF0F8" font-family="monospace" font-size="8" x="39" y="37">555</text>
+                <path id="pcb2GoodPath" d="M 66,34 L 132,34" stroke="#34d399" stroke-width="1.6"></path>
+                <rect x="92" y="45" width="16" height="10" stroke="#34d399"></rect>
+                <circle id="pcb2GoodPulse" cx="66" cy="34" r="3" fill="#34d399"></circle>
+                <path id="pcb2GoodScope" d="M 68,65 L 132,65" stroke="#34d399" stroke-width="1.2"></path>
+                <text fill="#34d399" font-family="monospace" font-size="7" x="28" y="79">CLEAN STEP (LOW L)</text>
+                <!-- Right: Bad Layout -->
+                <rect x="166" y="20" width="38" height="28" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <text fill="#CAF0F8" font-family="monospace" font-size="8" x="177" y="37">555</text>
+                <path id="pcb2BadPath" d="M 204,32 C 235,6 268,54 242,54 C 216,54 252,32 278,32" stroke="#f87171" stroke-width="1.4" stroke-dasharray="2 2"></path>
+                <circle id="pcb2BadPulse" cx="204" cy="32" r="3" fill="#f87171"></circle>
+                <path id="pcb2BadScope" d="M 204,65 L 278,65" stroke="#f87171" stroke-width="1.2"></path>
+                <text fill="#f87171" font-family="monospace" font-size="7" x="172" y="79">RINGING (HIGH L)</text>
+              </svg>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 2.2: LIVE MIRRORED LAYOUT RINGING COMPARISON</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Advanced board design featuring a mirrored 555 timer circuit configured to compare good versus bad layout practices. Demonstrates how PCB layout decisions directly impact circuit performance.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">TOPOLOGY: <strong class="text-white">Mirrored 555 Timer</strong></span>
+            <a href="Utkarsh%20-%20Board%202%20-%20ECEN%205730.pdf" target="_blank" data-pdf-title="Board 2: Layout Practices Comparison" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW DESIGN [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Board 3: Custom Arduino Microcontroller -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-03">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>PROJECT CODE: PCB-ECEN-03</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">EMBEDDED / USB</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Board 3: Custom Arduino Microcontroller
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              ATMEGA Architecture • Integrated USB &amp; Optimized Routing
+            </p>
+            <!-- Vector Schematic Diagram -->
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="pcb3Svg" class="w-full h-24 stroke-blueprint-300 cursor-pointer" fill="none" viewBox="0 0 300 90">
+                <!-- USB Port -->
+                <rect x="22" y="30" width="34" height="30" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <text fill="#90E0EF" font-family="monospace" font-size="8" x="31" y="48">USB</text>
+                <!-- Differential D+/D- lines -->
+                <path d="M 56,40 L 114,40" stroke="#00B4D8" stroke-width="1.4"></path>
+                <path d="M 56,50 L 114,50" stroke="#CAF0F8" stroke-width="1.4"></path>
+                <circle id="pcb3UsbP" cx="56" cy="40" r="2.6" fill="#00B4D8"></circle>
+                <circle id="pcb3UsbN" cx="56" cy="50" r="2.6" fill="#CAF0F8"></circle>
+                <text fill="#90E0EF" font-family="monospace" font-size="7" x="70" y="35">D+/D-</text>
+                <!-- ATMEGA MCU -->
+                <rect id="pcb3McuBox" x="114" y="20" width="62" height="50" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.6"></rect>
+                <text fill="#CAF0F8" font-family="monospace" font-size="8" x="126" y="48">ATMEGA</text>
+                <!-- GPIO & Clock -->
+                <path d="M 176,32 L 252,32 M 176,45 L 252,45 M 176,58 L 252,58" stroke="currentColor" stroke-width="1.2"></path>
+                <circle id="pcb3Gpio0" cx="256" cy="32" r="3" fill="#00B4D8"></circle>
+                <circle id="pcb3Gpio1" cx="256" cy="45" r="3" fill="#00B4D8"></circle>
+                <circle id="pcb3Gpio2" cx="256" cy="58" r="3" fill="#00B4D8"></circle>
+                <text fill="#90E0EF" font-family="monospace" font-size="7" x="206" y="24">GPIO BUS</text>
+              </svg>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 2.3: LIVE USB D+/D- TELEMETRY &amp; ATMEGA GPIO BUS</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              High-performance custom microcontroller board built in Altium Designer, surpassing commercially available alternatives. Integrates USB functionality with an ATMEGA microcontroller with optimized design.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">CORE: <strong class="text-white">ATMEGA + USB</strong></span>
+            <a href="Utkarsh%20-%20Board%203%20-%20ECEN%205730.pdf" target="_blank" data-pdf-title="Board 3: Custom Arduino Microcontroller" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW DESIGN [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Board 4 -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-04">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>PROJECT CODE: PCB-ECEN-04</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">SI / PDN / THERMAL</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Board 4
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Comprehensive Signal Integrity, Power Delivery &amp; Thermal Management
+            </p>
+            <!-- Vector Schematic Diagram -->
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="pcb4Svg" class="w-full h-24 stroke-blueprint-300 cursor-pointer" fill="none" viewBox="0 0 300 90">
+                <!-- Multi-layer stackup visualization -->
+                <line x1="35" y1="22" x2="265" y2="22" stroke="#00B4D8" stroke-width="2.5"></line>
+                <line x1="35" y1="38" x2="265" y2="38" stroke="#34d399" stroke-width="2"></line>
+                <line x1="35" y1="54" x2="265" y2="54" stroke="#CAF0F8" stroke-width="2"></line>
+                <line x1="35" y1="70" x2="265" y2="70" stroke="#00B4D8" stroke-width="2.5"></line>
+                <!-- Thermal & GND Vias -->
+                <line x1="90" y1="22" x2="90" y2="70" stroke="#90E0EF" stroke-width="1.5" stroke-dasharray="2 2"></line>
+                <line x1="210" y1="22" x2="210" y2="70" stroke="#90E0EF" stroke-width="1.5" stroke-dasharray="2 2"></line>
+                <!-- Live current/signal carriers -->
+                <circle id="pcb4L1Sig" cx="35" cy="22" r="2.6" fill="#CAF0F8"></circle>
+                <circle id="pcb4L2Gnd" cx="265" cy="38" r="2.4" fill="#34d399"></circle>
+                <circle id="pcb4L3Pdn" cx="35" cy="54" r="2.4" fill="#00B4D8"></circle>
+                <circle id="pcb4ViaPulse" cx="90" cy="22" r="2.3" fill="#CAF0F8"></circle>
+                <circle id="pcb4ViaPulse2" cx="210" cy="70" r="2.3" fill="#34d399"></circle>
+                <text fill="#90E0EF" font-family="monospace" font-size="7" x="37" y="16">L1: HIGH-SPEED SIG</text>
+                <text fill="#34d399" font-family="monospace" font-size="7" x="37" y="34">L2: CONTINUOUS GND</text>
+                <text fill="#CAF0F8" font-family="monospace" font-size="7" x="37" y="50">L3: PDN POWER PLANE</text>
+                <text fill="#90E0EF" font-family="monospace" font-size="7" x="37" y="66">L4: THERMAL / SIG</text>
+              </svg>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 2.4: LIVE STACKUP SIGNAL, PDN &amp; THERMAL VIA FLOW</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Advanced PCB design project demonstrating comprehensive application of design principles learned throughout the course. Features optimized signal integrity, power delivery, and thermal management.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">FOCUS: <strong class="text-white">SI / PDN / Thermal</strong></span>
+            <a href="Utkarsh%20-%20Board%204%20-%20ECEN%205730.pdf" target="_blank" data-pdf-title="Board 4: Advanced PCB Design" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW DESIGN [PDF] →
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+    <!-- END: CustomPCBDesignsSection -->
+
+    <!-- BEGIN: LabProjectsSection -->
+    <section class="mb-12" data-purpose="active-projects-payloads" id="labs">
+      <!-- Section Header with Technical Division Rule -->
+      <div class="flex items-center gap-4 mb-6">
+        <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
+          <span class="w-3 h-3 bg-blueprint-500 inline-block"></span>
+          ACTIVE PAYLOADS // LABORATORY PROJECTS &amp; REPORTS
+        </h2>
+        <div class="flex-grow h-px bg-blueprint-500/40"></div>
+        <span class="text-xs text-blueprint-300">DOC-INDEX: ECEN-5730-LABS</span>
+      </div>
+
+      <!-- 6 Lab Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Lab 1: 555 Timer Comparison -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-01">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-01</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">OSCILLOSCOPE</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 1: 555 Timer Comparison
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Dual-Configuration Timing &amp; Keysight Waveform Analysis
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <div class="relative w-full h-24">
+                <canvas id="lab1Canvas" class="w-full h-full block cursor-pointer" title="Click to toggle 555 Timer Configuration (Standard vs 50% Duty)"></canvas>
+              </div>
+              <div id="lab1Caption" class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.1: LIVE 555 ASTABLE &amp; RC CHARGE SCOPE (CLICK TO SWITCH CONFIG)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Comparative analysis of two different 555 timer configurations using the same circuit. Learned to use Keysight Oscilloscopes for signal measurement and analysis.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">INSTRUMENT: <strong class="text-white">Keysight Scope</strong></span>
+            <a href="Utkarsh%20-%20Lab%201%20-%20ECEN5730.pdf" target="_blank" data-pdf-title="Lab 1: 555 Timer Comparison" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 5: Voltage Droop & Decoupling Capacitors -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-05">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-05</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">PDN NOISE</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 5: Voltage Droop &amp; Decoupling Capacitors
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Slammer Switching Transients &amp; Capacitor Placement
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <div class="relative w-full h-24">
+                <canvas id="lab5Canvas" class="w-full h-full block cursor-pointer" title="Click to trigger Slammer switching transient"></canvas>
+              </div>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.2: LIVE SLAMMER RAIL DROOP &amp; DECOUPLING (CLICK TO PULSE)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Built a slammer circuit to create switching noise and induce voltage droop on power rails. Studied the effectiveness of decoupling capacitors in mitigating these effects and analyzed the impact of capacitor placement.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">TEST CIRCUIT: <strong class="text-white">Slammer Load</strong></span>
+            <a href="Utkarsh%20-%20Lab%205%20-%20ECEN5730.pdf" target="_blank" data-pdf-title="Lab 5: Voltage Droop &amp; Decoupling Capacitors" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 9: Cross Talk & Return Planes -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-09">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-09</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">SIGNAL INTEGRITY</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 9: Cross Talk &amp; Return Planes
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Aggressor/Victim Coupling &amp; Continuous Ground Planes
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="lab9Svg" class="w-full h-24 cursor-pointer" viewBox="0 0 300 90" title="Click to toggle Continuous vs Split Return Plane">
+                <!-- Aggressor trace -->
+                <path d="M 25,24 L 275,24" stroke="#00B4D8" stroke-width="2"></path>
+                <path id="lab9AggWave" d="M 25,24 L 275,24" stroke="#CAF0F8" stroke-width="1.4" fill="none"></path>
+                <text fill="#00B4D8" font-family="monospace" font-size="8" x="25" y="15">AGGRESSOR TRACE</text>
+                <!-- Coupling arrows -->
+                <path id="lab9Coupling" d="M 120,27 L 120,46 M 150,27 L 150,46 M 180,27 L 180,46" stroke="#90E0EF" stroke-dasharray="2 2" stroke-width="1"></path>
+                <!-- Victim trace -->
+                <path d="M 25,50 L 275,50" stroke="rgba(202,240,248,0.35)" stroke-width="1.2"></path>
+                <path id="lab9VicWave" d="M 25,50 L 275,50" stroke="#f87171" stroke-width="1.5" fill="none"></path>
+                <text fill="#CAF0F8" font-family="monospace" font-size="8" x="25" y="64">VICTIM CROSSTALK</text>
+                <!-- Return Plane -->
+                <rect id="lab9ReturnLeft" x="25" y="72" width="120" height="6" fill="rgba(0,180,216,0.28)" stroke="#134074"></rect>
+                <rect id="lab9ReturnRight" x="155" y="72" width="120" height="6" fill="rgba(0,180,216,0.28)" stroke="#134074"></rect>
+                <rect id="lab9ReturnBridge" x="145" y="72" width="10" height="6" fill="rgba(0,180,216,0.28)" stroke="#134074"></rect>
+                <circle id="lab9ReturnCarrier" cx="275" cy="75" r="2.2" fill="#34d399"></circle>
+                <text id="lab9PlaneLabel" fill="#90E0EF" font-family="monospace" font-size="7" x="180" y="67">CONTINUOUS RETURN</text>
+              </svg>
+              <div id="lab9Caption" class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.3: LIVE CROSSTALK COUPLING (CLICK: TOGGLE SPLIT PLANE)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Investigation of how aggressor signals create noise in victim signal return paths. Demonstrated the critical importance of maintaining continuous return planes for signal integrity in high-speed designs.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">PHENOMENON: <strong class="text-white">NEXT / FEXT</strong></span>
+            <a href="Lab%209%20Report.pdf" target="_blank" data-pdf-title="Lab 9: Cross Talk &amp; Return Planes" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 11 & 12: Trace Resistance & Current Limitations -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-11-12">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-11/12</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">POWER &amp; THERMAL</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 11 &amp; 12: Trace Resistance &amp; Current Limitations
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Milliohm Resistance &amp; Ampacity Characterization
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <svg id="lab11Svg" class="w-full h-24 cursor-pointer" viewBox="0 0 300 90" title="Click to step test current (1A / 3A / 5A)">
+                <!-- Copper Trace -->
+                <rect id="lab11Trace" x="35" y="38" width="230" height="14" fill="rgba(0,180,216,0.22)" stroke="#00B4D8" stroke-width="1.5"></rect>
+                <!-- Animated Current Carriers -->
+                <circle class="lab11-carrier" cx="55" cy="45" r="2.2" fill="#CAF0F8"></circle>
+                <circle class="lab11-carrier" cx="110" cy="45" r="2.2" fill="#CAF0F8"></circle>
+                <circle class="lab11-carrier" cx="165" cy="45" r="2.2" fill="#CAF0F8"></circle>
+                <circle class="lab11-carrier" cx="220" cy="45" r="2.2" fill="#CAF0F8"></circle>
+                <!-- 4-wire Kelvin probes -->
+                <path d="M 55,18 L 55,38 M 245,18 L 245,38" stroke="#CAF0F8" stroke-width="1.2"></path>
+                <path d="M 100,52 L 100,72 M 200,52 L 200,72" stroke="#34d399" stroke-width="1.2"></path>
+                <text id="lab11ForceText" fill="#CAF0F8" font-family="monospace" font-size="8" x="108" y="25">I_FORCE: 2.0 A</text>
+                <text id="lab11SenseText" fill="#34d399" font-family="monospace" font-size="8" x="108" y="75">V_SENSE: 28.4 mV</text>
+              </svg>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.4: LIVE 4-WIRE KELVIN AMPACITY TEST (CLICK: STEP CURRENT)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Measurement of trace resistances using multiple methods to determine the maximum current carrying capacity of PCB traces. Critical for power distribution and thermal management.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">METRIC: <strong class="text-white">mΩ / Max Current</strong></span>
+            <a href="Lab%2011%2612%20Report.pdf" target="_blank" data-pdf-title="Lab 11 &amp; 12: Trace Resistance &amp; Current Limitations" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 18: Inrush Currents -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-18">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-18</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">DIFF PROBING</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 18: Inrush Currents
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Differential Probing &amp; Capacitive Load Surge Analysis
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <div class="relative w-full h-24">
+                <canvas id="lab18Canvas" class="w-full h-full block cursor-pointer" title="Click to re-trigger capacitive turn-on surge"></canvas>
+              </div>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.5: LIVE INRUSH TURN-ON TRANSIENT (CLICK TO RE-TRIGGER)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Measurement of inrush currents using differential probing techniques. Analysis of how various load conditions impact current draw from power supplies, essential for power supply design.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">TECHNIQUE: <strong class="text-white">Diff Probing</strong></span>
+            <a href="Lab%2018%20Report.pdf" target="_blank" data-pdf-title="Lab 18: Inrush Currents" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+        <!-- Lab 21: Voltages from Devices Under Test -->
+        <article class="border border-blueprint-500/50 bg-blueprint-900/40 hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-21">
+          <div>
+            <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
+              <span>LAB CODE: ECEN-LAB-21</span>
+              <span class="bg-blueprint-800 text-blueprint-100 px-1.5 py-0.5 border border-blueprint-500/40">LOAD REGULATION</span>
+            </div>
+            <h3 class="text-lg font-sans font-bold text-white group-hover:text-blueprint-300 transition-colors">
+              Lab 21: Voltages from Devices Under Test
+            </h3>
+            <p class="text-xs text-blueprint-300 mt-1 font-sans">
+              Thevenin Impedance &amp; Power Source Load Regulation
+            </p>
+            <div class="my-4 border border-blueprint-500/30 bg-blueprint-950 p-2 text-center select-none">
+              <div class="relative w-full h-24">
+                <canvas id="lab21Canvas" class="w-full h-full block cursor-crosshair" title="Hover to scrub I_LOAD across the Thevenin load line"></canvas>
+              </div>
+              <div class="text-[9px] text-blueprint-300/80 mt-1">FIG 3.6: LIVE THEVENIN LOAD SWEEP (HOVER TO SCRUB I_LOAD)</div>
+            </div>
+            <p class="text-xs text-blueprint-100/80 leading-relaxed mb-4">
+              Tracking of Thevenin resistance and voltage characteristics of various power sources as load current increases. Important for understanding power source behavior and load regulation.
+            </p>
+          </div>
+          <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
+            <span class="text-blueprint-300">MODEL: <strong class="text-white">V_TH &amp; R_TH</strong></span>
+            <a href="Lab%2021%20Report.pdf" target="_blank" data-pdf-title="Lab 21: Voltages from Devices Under Test" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+              VIEW REPORT [PDF] →
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+    <!-- END: LabProjectsSection -->
+
+    <!-- BEGIN: TechnicalCompetenciesSection -->
+    <section class="mb-12" data-purpose="competencies-matrix" id="skills">
+      <!-- Section Header -->
+      <div class="flex items-center gap-4 mb-6">
+        <h2 class="text-lg font-bold tracking-widest text-white uppercase flex items-center gap-2">
+          <span class="w-3 h-3 bg-blueprint-500 inline-block"></span>
+          INSTRUMENTATION &amp; TECHNICAL SKILLS MATRIX
+        </h2>
+        <div class="flex-grow h-px bg-blueprint-500/40"></div>
+        <span class="text-xs text-blueprint-300">STD-CU-ECEN-5730</span>
+      </div>
+
+      <!-- Specification Matrix Styled Table -->
+      <div class="border border-blueprint-500/60 bg-blueprint-900/30 overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse spec-table" data-purpose="competency-table">
+          <thead>
+            <tr class="bg-blueprint-800/80 text-white font-sans uppercase tracking-wider text-[11px]">
+              <th class="w-1/4">Engineering Domain</th>
+              <th class="w-1/2">Core Methodologies &amp; Capabilities</th>
+              <th class="w-1/4 text-right">Status / Validation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-blueprint-500/20 text-blueprint-100">
+            <tr>
+              <td class="font-bold text-white">
+                <span class="text-blueprint-500 font-mono mr-2">01.</span>PCB Design Tools
+              </td>
+              <td>
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
+                  <li>• Altium Designer (Schematic &amp; Layout)</li>
+                  <li>• PCB Layout &amp; Routing</li>
+                  <li>• Component Selection &amp; Sourcing</li>
+                </ul>
+              </td>
+              <td class="text-right text-emerald-300 font-bold">4 CUSTOM BOARDS</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-white">
+                <span class="text-blueprint-500 font-mono mr-2">02.</span>Signal Integrity &amp; Analysis
+              </td>
+              <td>
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
+                  <li>• Signal Integrity Analysis</li>
+                  <li>• Power Delivery Networks</li>
+                  <li>• Crosstalk Analysis</li>
+                  <li>• Return Path Management</li>
+                </ul>
+              </td>
+              <td class="text-right text-emerald-300 font-bold">LAB VERIFIED</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-white">
+                <span class="text-blueprint-500 font-mono mr-2">03.</span>Measurement &amp; Testing
+              </td>
+              <td>
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
+                  <li>• Keysight Oscilloscope Operation</li>
+                  <li>• Differential Probing Techniques</li>
+                  <li>• Circuit Measurements &amp; Analysis</li>
+                  <li>• Power Supply Characterization</li>
+                </ul>
+              </td>
+              <td class="text-right text-blueprint-300 font-bold">BENCH TESTED</td>
+            </tr>
+            <tr>
+              <td class="font-bold text-white">
+                <span class="text-blueprint-500 font-mono mr-2">04.</span>Hardware Design
+              </td>
+              <td>
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
+                  <li>• Analog &amp; Digital Circuits</li>
+                  <li>• Microcontroller Integration</li>
+                  <li>• USB Implementation</li>
+                  <li>• Power Management</li>
+                </ul>
+              </td>
+              <td class="text-right text-emerald-300 font-bold">FABRICATION &amp; EMBEDDED</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- END: TechnicalCompetenciesSection -->
+
+    <!-- BEGIN: AcademicAndContactGrid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12" data-purpose="academic-contact-container">
+
+      <!-- Academic & Activities Log (Left 5 cols) -->
+      <section class="lg:col-span-5 border border-blueprint-500/60 bg-blueprint-900/40 p-5 flex flex-col justify-between" data-purpose="academic-log">
+        <div>
+          <div class="text-[10px] text-blueprint-300 tracking-widest uppercase border-b border-blueprint-500/30 pb-2 mb-3">
+            ACADEMIC LOG // ACTIVITIES &amp; LEADERSHIP
+          </div>
+          <h3 class="text-lg font-sans font-bold text-white mb-2">
+            University of Colorado-Boulder
+          </h3>
+          <p class="text-xs text-blueprint-300 mb-4">
+            Junior Pursuing BS &amp; MS in Electrical Engineering • Digital, Analog, Embedded Systems &amp; Manufacturing
+          </p>
+
+          <div class="space-y-3 mt-4 text-xs">
+            <div class="p-3 bg-blueprint-950/50 border-l-2 border-blueprint-500">
+              <span class="text-white font-bold block">NASA Colorado Space Grant Consortium (COSGC):</span>
+              <span class="text-blueprint-300 text-[11px] block mt-0.5">
+                Year-round Technical Lead for project teams developing and implementing engineering solutions to terrestrial and extra-terrestrial problems.
+              </span>
+            </div>
+            <div class="p-3 bg-blueprint-950/50 border-l-2 border-blueprint-500">
+              <span class="text-white font-bold block">CU Ultimate Frisbee (Division 1):</span>
+              <span class="text-blueprint-300 text-[11px] block mt-0.5">
+                Dedicated member of the University of Colorado-Boulder Ultimate Frisbee team competing at the Division 1 level of collegiate athletics.
+              </span>
+            </div>
+            <div class="p-3 bg-blueprint-950/50 border-l-2 border-blueprint-500">
+              <span class="text-white font-bold block">Full Technical Curriculum Vitae:</span>
+              <a href="Utkarsh%20Mandavilli%20-%20Resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger text-blueprint-500 hover:text-blueprint-300 underline text-[11px] inline-block mt-1">
+                Open Utkarsh Mandavilli - Resume.pdf →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-3 border-t border-blueprint-500/30 flex justify-between items-center text-[10px] text-blueprint-300">
+          <span>LOCATION: BOULDER, COLORADO</span>
+          <span class="text-emerald-400 font-bold">ACTIVE STATUS</span>
+        </div>
+      </section>
+
+      <!-- Communication Link / Contact Section (Right 7 cols) -->
+      <section class="lg:col-span-7 border border-blueprint-500/60 bg-blueprint-900/40 p-5" data-purpose="contact-form-section" id="contact">
+        <div class="flex justify-between items-center text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-4">
+          <span>TRANSMITTER UPLINK // COMM CHANNEL 01</span>
+          <span class="text-blueprint-500 font-mono">STATUS: DUPLEX RX/TX ONLINE</span>
+        </div>
+        <h3 class="text-xl font-sans font-bold text-white uppercase tracking-wider mb-2">
+          Get in Touch // Direct Comm Links
+        </h3>
+        <p class="text-xs text-blueprint-300 mb-4">
+          Connect directly via any verified channel below, or initialize an email transmission directly to <span class="text-white font-bold">utkarshm0101@gmail.com</span>.
+        </p>
+
+        <!-- Direct Contact Channels from Original Website -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs">
+          <div class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9px] text-blueprint-300 uppercase">EMAIL</span>
+              <button id="copyEmailBtn" type="button" class="text-[9px] border border-blueprint-500/50 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-300 px-1.5 py-0.5 uppercase transition-colors">
+                COPY
+              </button>
+            </div>
+            <a href="mailto:utkarshm0101@gmail.com" class="text-white font-bold mt-0.5 break-all hover:text-blueprint-300 transition-colors">utkarshm0101@gmail.com</a>
+          </div>
+          <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+            <span class="text-[9px] text-blueprint-300 uppercase">LINKEDIN</span>
+            <span class="text-white font-bold mt-0.5">linkedin.com/in/utkarsh-mandavilli</span>
+          </a>
+          <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+            <span class="text-[9px] text-blueprint-300 uppercase">GITHUB</span>
+            <span class="text-white font-bold mt-0.5">github.com/utkarshm0101</span>
+          </a>
+          <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+            <span class="text-[9px] text-blueprint-300 uppercase">INSTAGRAM</span>
+            <span class="text-white font-bold mt-0.5">@lowkey_utkarsh</span>
+          </a>
+        </div>
+
+        <!-- Drafting Styled Form (Dispatches to mailto:utkarshm0101@gmail.com) -->
+        <form id="contactForm" class="space-y-4" data-purpose="inquiry-form">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="senderName" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">CALL SIGN / TRANSMITTER NAME</label>
+              <input id="senderName" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Your Name / Organization" type="text" required />
+            </div>
+            <div>
+              <label for="inquiryTopic" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">TOPIC OF INQUIRY // PAYLOAD CATEGORY</label>
+              <select id="inquiryTopic" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono">
+                <option>Electrical Engineering / PCB Hardware Role</option>
+                <option>Embedded Systems / Space Grant Collaboration</option>
+                <option>Lab Reports / ECEN 5730 Discussion</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="senderMessage" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">PAYLOAD TRANSMISSION (MESSAGE CONTENTS)</label>
+            <textarea id="senderMessage" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Write your message for Utkarsh..." rows="3" required></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div id="formStatus" class="text-[10px] text-blueprint-300/70">
+              TARGET: utkarshm0101@gmail.com • PROTOCOL: MAILTO UPLINK
+            </div>
+            <button class="border-2 border-blueprint-500 hover:border-blueprint-300 bg-blueprint-800 hover:bg-blueprint-500/30 text-white px-6 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-200 shadow-[0_0_10px_rgba(0,180,216,0.2)]" type="submit">
+              TRANSMIT PACKET [EMAIL] →
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <!-- END: AcademicAndContactGrid -->
+
+    <!-- BEGIN: TitleBlockAndDraftingFooter -->
+    <footer class="border-t-2 border-blueprint-500/80 pt-6 mt-8" data-purpose="architectural-title-block">
+      <div class="grid grid-cols-1 md:grid-cols-12 border-2 border-blueprint-500/80 bg-blueprint-950/90 divide-y md:divide-y-0 md:divide-x-2 divide-blueprint-500/80 text-xs">
+        <!-- Legend / Notes Column -->
+        <div class="md:col-span-4 p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-[10px] font-bold text-blueprint-300 uppercase tracking-widest mb-1">
+              ENGINEERING DRAFTING NOTES
+            </div>
+            <ul class="text-[10px] text-blueprint-100/70 space-y-1 list-disc list-inside">
+              <li>All lab reports and Altium PCB designs verified under ECEN 5730.</li>
+              <li>Click any View Report / View Design trigger for live PDF inspection.</li>
+              <li>Hardware focus: Signal Integrity, PDN, Embedded &amp; Space Systems.</li>
+              <li>Portfolio codebase semantic HTML5 + Tailwind v3 compliant.</li>
+            </ul>
+          </div>
+          <div class="mt-4 text-[9px] text-blueprint-300/60 font-mono">
+            © 2026 UTKARSH MANDAVILLI. ALL RIGHTS RESERVED.
+          </div>
+        </div>
+
+        <!-- System Parameters Block -->
+        <div class="md:col-span-3 p-4 flex flex-col justify-between bg-blueprint-900/30">
+          <div>
+            <span class="text-[9px] text-blueprint-300 uppercase block mb-1">PROJECT IDENTITY</span>
+            <span class="font-bold text-white uppercase text-sm block">ELECTRICAL ENGINEERING &amp; PCB HARDWARE ARCHIVE</span>
+            <span class="text-[10px] text-blueprint-300 block mt-1">LOCATION: BOULDER, COLORADO</span>
+          </div>
+          <div class="mt-4 text-[10px] text-blueprint-300">
+            <div>STATUS: <span class="text-emerald-400 font-bold">BS &amp; MS EE @ CU BOULDER</span></div>
+            <div>TEAM: NASA COSGC / CU ULTIMATE D1</div>
+          </div>
+        </div>
+
+        <!-- Official Apollo-Style Engineering Title Block -->
+        <div class="md:col-span-5 grid grid-cols-3 divide-x divide-blueprint-500/80 text-[10px]">
+          <!-- Column A -->
+          <div class="divide-y divide-blueprint-500/80 flex flex-col">
+            <div class="p-2">
+              <span class="text-[8px] text-blueprint-300 uppercase block">DRAWN BY</span>
+              <span class="font-bold text-white block">U. MANDAVILLI</span>
+              <img src="utkarsh-mandavilli.png" alt="Utkarsh Mandavilli Signature" class="h-5 mt-1 object-contain invert opacity-85" />
+            </div>
+            <div class="p-2">
+              <span class="text-[8px] text-blueprint-300 uppercase block">AFFILIATION</span>
+              <span class="font-bold text-white block">CU / COSGC</span>
+            </div>
+            <div class="p-2 bg-blueprint-900/40">
+              <span class="text-[8px] text-blueprint-300 uppercase block">CAD TOOL</span>
+              <span class="font-mono text-white block">ALTIUM / KEYSIGHT</span>
+            </div>
+          </div>
+          <!-- Column B -->
+          <div class="divide-y divide-blueprint-500/80 flex flex-col">
+            <div class="p-2">
+              <span class="text-[8px] text-blueprint-300 uppercase block">YEAR</span>
+              <span class="font-bold text-white block">2026</span>
+            </div>
+            <div class="p-2">
+              <span class="text-[8px] text-blueprint-300 uppercase block">SCALE</span>
+              <span class="font-bold text-white block">1.0 : FULL</span>
+            </div>
+            <div class="p-2 bg-blueprint-900/40">
+              <span class="text-[8px] text-blueprint-300 uppercase block">REVISION</span>
+              <span class="font-bold text-blueprint-500 block text-sm">REV: 2.0</span>
+            </div>
+          </div>
+          <!-- Column C (Drawing Identification No.) -->
+          <div class="p-3 flex flex-col justify-between bg-blueprint-800/40">
+            <div>
+              <span class="text-[8px] text-blueprint-300 uppercase block tracking-wider">DRAWING NUMBER</span>
+              <span class="font-bold text-white text-xs sm:text-sm block tracking-widest mt-1">
+                UM-EE-2026
+              </span>
+            </div>
+            <div class="text-[8px] text-blueprint-300 border-t border-blueprint-500/40 pt-2">
+              SHEET: 01 OF 01
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Coordinate Ruler (1 .. 20) -->
+      <div class="flex justify-between items-center text-[10px] tracking-widest text-blueprint-300/60 pt-4 mt-2 select-none font-mono" data-purpose="horizontal-ruler-bottom">
+        <span>ZONE [Z-20]</span>
+        <div class="flex space-x-4 sm:space-x-8 overflow-hidden font-mono">
+          <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+          <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
+          <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+          <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+        </div>
+        <span>END OF BLUEPRINT</span>
+      </div>
+    </footer>
+    <!-- END: TitleBlockAndDraftingFooter -->
+
+  </div>
+  <!-- END: MasterDraftingSheet -->
+
+  <!-- Blueprint PDF Viewer Modal -->
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden bg-blueprint-950/90 backdrop-blur-sm p-3 sm:p-6 md:p-10 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="w-full max-w-6xl h-[88vh] bg-blueprint-900 border-2 border-blueprint-300 shadow-[0_0_40px_rgba(0,180,216,0.3)] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-blueprint-950 border-b border-blueprint-500/50 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 bg-blueprint-500 inline-block"></span>
+          <span id="pdfModalTitle" class="font-bold text-white uppercase tracking-wider">DOCUMENT SCHEMATIC VIEWER</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdfExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-300 px-2.5 py-1 text-[11px] uppercase transition-colors">
+            OPEN NEW TAB ↗
+          </a>
+          <button id="closePdfModal" type="button" class="border border-blueprint-500 hover:bg-blueprint-500/30 text-white px-3 py-1 text-[11px] font-bold uppercase transition-colors">
+            [X] CLOSE
+          </button>
+        </div>
+      </div>
+      <!-- Modal Iframe -->
+      <div class="flex-1 bg-blueprint-950">
+        <iframe id="pdfFrame" src="" title="PDF Document Viewer" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
