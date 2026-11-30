@@ -50,10 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // 2. CONTACT FORM MAILTO UPLINK & COPY EMAIL
+  // 2. CONTACT FORM WEB3FORMS UPLINK & COPY EMAIL
   // =========================================================================
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
+  const submitPacketBtn = document.getElementById('submitPacketBtn');
   const copyEmailBtn = document.getElementById('copyEmailBtn');
 
   if (copyEmailBtn) {
@@ -72,21 +73,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function setFormStatus(text, toneClass) {
+    if (!formStatus) return;
+    formStatus.textContent = text;
+    formStatus.classList.remove('text-blueprint-300/70', 'text-blueprint-300', 'text-emerald-400', 'text-red-400');
+    formStatus.classList.add(toneClass);
+  }
+
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('senderName')?.value.trim() || '';
-      const topic = document.getElementById('inquiryTopic')?.value.trim() || 'Portfolio Inquiry';
-      const message = document.getElementById('senderMessage')?.value.trim() || '';
+      const formData = new FormData(contactForm);
+      if (formData.get('botcheck')) return;
 
-      const subject = encodeURIComponent(`[Portfolio] ${topic} - ${name}`);
-      const body = encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${message}`);
-      window.location.href = `mailto:utkarshm0101@gmail.com?subject=${subject}&body=${body}`;
+      const name = String(formData.get('name') || '').trim();
+      const topic = String(formData.get('topic') || 'Portfolio Inquiry').trim();
+      const payload = Object.fromEntries(formData.entries());
+      payload.subject = `[Portfolio] ${topic} - ${name}`;
 
-      if (formStatus) {
-        formStatus.textContent = 'UPLINK INITIATED // OPENING EMAIL CLIENT TO utkarshm0101@gmail.com';
-        formStatus.classList.remove('text-blueprint-300/70');
-        formStatus.classList.add('text-emerald-400');
+      if (submitPacketBtn) {
+        submitPacketBtn.disabled = true;
+        submitPacketBtn.textContent = 'TRANSMITTING...';
+      }
+      setFormStatus('UPLINK ACTIVE // TRANSMITTING PACKET...', 'text-blueprint-300');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+          setFormStatus('PACKET DELIVERED ✓ // MESSAGE SENT TO utkarshm0101@gmail.com', 'text-emerald-400');
+          contactForm.reset();
+        } else {
+          setFormStatus(`UPLINK ERROR // ${result.message || 'Please email utkarshm0101@gmail.com directly.'}`, 'text-red-400');
+        }
+      } catch {
+        setFormStatus('NETWORK ERROR // Please email utkarshm0101@gmail.com directly.', 'text-red-400');
+      } finally {
+        if (submitPacketBtn) {
+          submitPacketBtn.disabled = false;
+          submitPacketBtn.textContent = 'TRANSMIT PACKET [SEND] →';
+        }
       }
     });
   }

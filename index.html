@@ -106,6 +106,11 @@
       color: #ffffff !important;
       box-shadow: 0 0 12px rgba(0, 180, 216, 0.25);
     }
+    .nav-link:hover {
+      border-color: #c084fc !important;
+      background-color: rgba(168, 85, 247, 0.16) !important;
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.22);
+    }
     .ruler-tick-active {
       color: #00B4D8 !important;
       text-shadow: 0 0 8px rgba(0, 180, 216, 0.8);
@@ -146,7 +151,7 @@
     <!-- END: OuterCoordinateRulers -->
 
     <!-- BEGIN: MainHeader -->
-    <header class="relative overflow-hidden isolate border border-blueprint-500/50 bg-blueprint-900/50 p-4 sm:p-6 mb-8" data-purpose="mission-header">
+    <header class="relative overflow-hidden isolate border border-blueprint-500/50 bg-blueprint-900/50 p-5 sm:p-7 mb-8" data-purpose="mission-header">
       <svg id="headerCircuitBg" aria-hidden="true" focusable="false" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" fill="none" font-family="'JetBrains Mono', monospace" class="circuit-board-bg absolute inset-0 w-full h-full -z-10 pointer-events-none opacity-65">
         <defs>
           <pattern id="headerCircuitHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -155,12 +160,12 @@
         </defs>
         <rect x="0" y="0" width="1200" height="220" fill="url(#headerCircuitHatch)"></rect>
         <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
-          <path d="M 0,34 L 260,34 L 310,84 L 840,84 L 890,34 L 1200,34" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="95" data-color="#90E0EF"></path>
+          <path d="M 0,34 L 260,34 L 310,84 L 840,84 L 890,34 L 1200,34" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="95" data-color="#c084fc"></path>
           <path d="M 0,186 L 340,186 L 390,136 L 780,136 L 830,186 L 1200,186" stroke="#134074" stroke-width="1.6" data-pulses="1" data-speed="85" data-color="#90E0EF" data-reverse=""></path>
         </g>
         <g stroke-linecap="round" stroke-linejoin="round" data-layer="top">
           <path d="M 80,110 L 240,110 L 270,80 L 520,80" stroke="#00B4D8" stroke-width="1.5" data-pulses="1" data-speed="120"></path>
-          <path d="M 80,122 L 246,122 L 276,92 L 520,92" stroke="#CAF0F8" stroke-width="1.4" data-pulses="1" data-speed="120"></path>
+          <path d="M 80,122 L 246,122 L 276,92 L 520,92" stroke="#CAF0F8" stroke-width="1.4" data-pulses="1" data-speed="120" data-color="#c084fc"></path>
           <path d="M 640,48 L 760,48 L 800,88 L 1160,88" stroke="#90E0EF" stroke-width="1.4" data-pulses="1" data-speed="105" data-color="#34d399"></path>
           <path d="M 640,60 L 754,60 L 794,100 L 1160,100" stroke="#90E0EF" stroke-width="1.4"></path>
           <path d="M 120,220 L 120,160 L 170,110" stroke="#00B4D8" stroke-width="2.2" data-pulses="1" data-speed="65" data-color="#fbbf24"></path>
@@ -174,7 +179,7 @@
           <rect data-mcu-glow="" x="520" y="64" width="120" height="46" fill="rgba(0,180,216,0.12)" stroke="#00B4D8" stroke-width="1.5"></rect>
           <rect x="330" y="34" width="14" height="8"></rect>
           <rect x="700" y="156" width="14" height="8"></rect>
-          <circle cx="440" cy="144" r="3.5" stroke="#00B4D8"></circle>
+          <circle cx="440" cy="144" r="3.5" stroke="#c084fc"></circle>
           <circle cx="880" cy="144" r="3.5" stroke="#00B4D8"></circle>
         </g>
         <g fill="#CAF0F8" fill-opacity="0.6">
@@ -185,74 +190,73 @@
         <g data-pulse-layer="" style="filter: drop-shadow(0 0 3px rgba(0,180,216,0.9))"></g>
       </svg>
 
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <!-- Left: Mission Monogram & Telemetry Identifier -->
-        <div class="flex items-center gap-4">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+        <!-- Left: Mission Monogram & Name -->
+        <div class="flex items-center gap-5">
           <!-- Aerospace Mission Patch Monogram -->
-          <div class="relative w-16 h-16 shrink-0 border-2 border-blueprint-300 rounded-full flex items-center justify-center bg-blueprint-900/80 shadow-[0_0_15px_rgba(0,180,216,0.3)]">
-            <svg class="w-10 h-10 text-blueprint-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 100 100">
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 border-2 border-purple-400/80 rounded-full flex items-center justify-center bg-blueprint-900/80 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+            <svg class="w-11 h-11 text-blueprint-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 100 100">
               <!-- Orbit Ring -->
-              <ellipse class="orbit-spin" cx="50" cy="50" rx="42" ry="18" stroke-dasharray="3 2"></ellipse>
+              <ellipse class="orbit-spin" cx="50" cy="50" rx="42" ry="18" stroke="#c084fc" stroke-dasharray="3 2"></ellipse>
               <!-- Live Sine Signal Pulse -->
               <path id="patchSineWave" d="M 18,50 Q 30,22 42,50 T 66,50 T 88,50" stroke="#90E0EF" stroke-width="2.4"></path>
               <!-- Center Vector Node -->
               <circle cx="50" cy="50" fill="#00B4D8" r="3.5" stroke="white" stroke-width="1.5"></circle>
             </svg>
-            <span class="absolute -bottom-2 px-1.5 text-[9px] bg-blueprint-900 border border-blueprint-500/60 font-bold uppercase text-blueprint-300 tracking-tighter">UM-01</span>
+            <span class="absolute -bottom-2 px-1.5 text-[9px] bg-blueprint-950 border border-purple-400/70 font-bold uppercase text-purple-300 tracking-tighter">UM-01</span>
           </div>
 
-          <!-- Title & Department Subtext -->
+          <!-- Motto & Name -->
           <div>
-            <div class="flex items-center gap-2">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span class="text-xs uppercase tracking-widest text-blueprint-300/80">LAB TRANSMISSION // MEMENTO MORI. MEMENTO VIVERE.</span>
+            <div class="inline-flex items-center gap-2.5 border-l-2 border-blueprint-500 pl-3 mb-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-blueprint-500 animate-pulse shadow-[0_0_8px_rgba(0,180,216,0.9)]"></span>
+              <span class="text-sm sm:text-base font-sans font-semibold italic uppercase tracking-[0.22em] bg-gradient-to-r from-purple-300 via-blueprint-100 to-blueprint-300 bg-clip-text text-transparent">
+                MEMENTO MORI. MEMENTO VIVERE.
+              </span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-sans font-bold tracking-tight text-white uppercase mt-0.5">
-              UTKARSH MANDAVILLI <span class="font-light text-blueprint-500">//</span> BS &amp; MS EE
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.6rem] font-sans font-bold tracking-tight text-white uppercase leading-none">
+              UTKARSH MANDAVILLI
             </h1>
-            <p class="text-xs text-blueprint-300 tracking-wider uppercase">
-              CU BOULDER • NASA COSGC TECHNICAL LEAD • PCB DESIGN &amp; SIGNAL INTEGRITY
-            </p>
           </div>
         </div>
 
         <!-- Right: Technical Specification Header Badges -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
-            <span class="block text-[9px] text-blueprint-300 uppercase">INSTITUTION</span>
-            <span class="font-bold text-white">CU BOULDER</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/10 bg-blueprint-950/70 backdrop-blur-[2px] px-4 py-3.5 sm:px-5 sm:py-4 min-w-[130px] transition-colors shadow-[0_0_12px_rgba(0,180,216,0.12)]">
+            <span class="block text-[10px] tracking-widest text-blueprint-300 uppercase mb-1">INSTITUTION</span>
+            <span class="text-sm sm:text-base font-bold text-white tracking-wide">CU BOULDER</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
-            <span class="block text-[9px] text-blueprint-300 uppercase">DEGREE TRACK</span>
-            <span class="font-bold text-white">BS &amp; MS EE</span>
+          <div class="border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/10 bg-blueprint-950/70 backdrop-blur-[2px] px-4 py-3.5 sm:px-5 sm:py-4 min-w-[130px] transition-colors shadow-[0_0_12px_rgba(0,180,216,0.12)]">
+            <span class="block text-[10px] tracking-widest text-blueprint-300 uppercase mb-1">DEGREE TRACK</span>
+            <span class="text-sm sm:text-base font-bold text-purple-300 tracking-wide">BS &amp; MS EE</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
-            <span class="block text-[9px] text-blueprint-300 uppercase">SPACE LAB</span>
-            <span class="font-bold text-blueprint-500">NASA COSGC</span>
+          <div class="border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/10 bg-blueprint-950/70 backdrop-blur-[2px] px-4 py-3.5 sm:px-5 sm:py-4 min-w-[130px] transition-colors shadow-[0_0_12px_rgba(0,180,216,0.12)]">
+            <span class="block text-[10px] tracking-widest text-blueprint-300 uppercase mb-1">SPACE LAB</span>
+            <span class="text-sm sm:text-base font-bold text-blueprint-500 tracking-wide">NASA COSGC</span>
           </div>
-          <div class="border border-blueprint-500/40 bg-blueprint-950/65 backdrop-blur-[2px] p-2">
-            <span class="block text-[9px] text-blueprint-300 uppercase">ATHLETICS</span>
-            <span class="font-bold text-emerald-300">D1 ULTIMATE</span>
+          <div class="border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/10 bg-blueprint-950/70 backdrop-blur-[2px] px-4 py-3.5 sm:px-5 sm:py-4 min-w-[130px] transition-colors shadow-[0_0_12px_rgba(0,180,216,0.12)]">
+            <span class="block text-[10px] tracking-widest text-blueprint-300 uppercase mb-1">ATHLETICS</span>
+            <span class="text-sm sm:text-base font-bold text-emerald-300 tracking-wide">D1 ULTIMATE</span>
           </div>
         </div>
       </div>
 
       <!-- Revision Index Nav Bar -->
       <nav id="blueprintNav" class="mt-6 pt-4 border-t border-dashed border-blueprint-500/40 flex flex-wrap items-center gap-2 text-xs" data-purpose="revision-navigation">
-        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2 nav-active" href="#about">
-          <span class="text-blueprint-500">§01</span> <span>ABOUT &amp; TELEMETRY</span>
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] px-3 py-1.5 transition-colors duration-150 flex items-center gap-2 nav-active" href="#about">
+          <span class="text-purple-400">§01</span> <span>ABOUT &amp; TELEMETRY</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#pcb-designs">
-          <span class="text-blueprint-500">§02</span> <span>CUSTOM PCB DESIGNS</span>
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#pcb-designs">
+          <span class="text-purple-400">§02</span> <span>CUSTOM PCB DESIGNS</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#labs">
-          <span class="text-blueprint-500">§03</span> <span>LAB PROJECTS</span>
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#labs">
+          <span class="text-purple-400">§03</span> <span>LAB PROJECTS</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#skills">
-          <span class="text-blueprint-500">§04</span> <span>SKILLS MATRIX</span>
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#skills">
+          <span class="text-purple-400">§04</span> <span>SKILLS MATRIX</span>
         </a>
-        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] hover:bg-blueprint-500/20 hover:border-blueprint-300 px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#contact">
-          <span class="text-blueprint-500">§05</span> <span>COMM LINK</span>
+        <a class="nav-link border border-blueprint-500/50 bg-blueprint-950/55 backdrop-blur-[2px] px-3 py-1.5 transition-colors duration-150 flex items-center gap-2" href="#contact">
+          <span class="text-purple-400">§05</span> <span>COMM LINK</span>
         </a>
         <div class="ml-auto flex items-center text-[11px] text-blueprint-300/70 italic px-2">
           <span>COORDINATE MAPPING: LAT 40.0076° N, LON 105.2659° W [BOULDER, CO]</span>
@@ -273,7 +277,7 @@
         <rect x="0" y="0" width="1200" height="700" fill="url(#heroCircuitHatch)"></rect>
         <g stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" data-layer="bottom">
           <path d="M 0,60 L 420,60 L 520,160 L 1200,160" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="70" data-color="#90E0EF"></path>
-          <path d="M 0,72 L 415,72 L 515,172 L 1200,172" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="78" data-color="#90E0EF"></path>
+          <path d="M 0,72 L 415,72 L 515,172 L 1200,172" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="78" data-color="#c084fc"></path>
           <path d="M 0,84 L 410,84 L 510,184 L 1200,184" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="86" data-color="#90E0EF"></path>
           <path d="M 0,96 L 405,96 L 505,196 L 1200,196" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="94" data-color="#90E0EF"></path>
           <path d="M 0,640 L 180,640 L 300,520 L 300,470" stroke="#134074" stroke-width="1.8" data-pulses="1" data-speed="60" data-color="#90E0EF"></path>
@@ -295,7 +299,7 @@
           <path d="M 1070,500 L 1200,500" stroke="#00B4D8" stroke-width="1.4" data-pulses="1" data-speed="100"></path>
           <path d="M 1070,512 L 1200,512" stroke="#00B4D8" stroke-width="1.4" data-pulses="1" data-speed="115"></path>
           <path d="M 1070,524 L 1200,524" stroke="#00B4D8" stroke-width="1.4" data-pulses="1" data-speed="130"></path>
-          <path d="M 1010,470 L 1010,420 L 1060,370 L 1200,370" stroke="#00B4D8" stroke-width="1.4" data-pulses="1" data-speed="95" data-reverse=""></path>
+          <path d="M 1010,470 L 1010,420 L 1060,370 L 1200,370" stroke="#00B4D8" stroke-width="1.4" data-pulses="1" data-speed="95" data-color="#c084fc" data-reverse=""></path>
           <path d="M 1000,560 L 1000,620 L 920,700" stroke="#90E0EF" stroke-width="1.4"></path>
           <path d="M 1015,560 L 1015,620 L 935,700" stroke="#90E0EF" stroke-width="1.4"></path>
           <path d="M 1030,560 L 1030,620 L 950,700" stroke="#90E0EF" stroke-width="1.4"></path>
@@ -467,51 +471,51 @@
               SYSTEM ARCHITECTURE // ABOUT ME
             </div>
             <h2 class="text-2xl lg:text-3xl font-sans font-bold uppercase text-white tracking-wide leading-tight">
-              Electrical Engineer <span class="text-blueprint-500 font-light">//</span> Hardware, Signal Integrity &amp; Space Systems
+              Electrical Engineer <span class="text-purple-400 font-light">//</span> Hardware, Signal Integrity &amp; Space Systems
             </h2>
-            <p class="text-xs text-blueprint-300 italic mt-1 tracking-wider">
+            <p class="text-sm text-purple-300 font-medium italic mt-1.5 tracking-[0.16em]">
               "Memento Mori. Memento Vivere."
             </p>
             <p class="text-sm text-blueprint-100/90 leading-relaxed mt-3">
-              I am a junior pursuing a BS &amp; MS degree in Electrical Engineering at the University of Colorado-Boulder, where I continue to develop a wide range of technical and soft skills. I have experience with digital and analog electronics, digital and embedded systems, various coding/scripting languages, manufacturing and circuit design and testing. I work year-round for the NASA Colorado Space Grant Consortium for their project teams as a technical lead where we develop and implement engineering solutions to terrestrial and extra-terrestrial problems. I'm also a dedicated member of the CU Ultimate Frisbee team which competes at the Division 1 Level of college sports.
+              I am a senior pursuing a BS &amp; MS degree in Electrical Engineering at the University of Colorado-Boulder, where I continue to develop a wide range of technical and soft skills. Additionally I've obtained my Business Minor at the renowned Leeds School of Business. I specialize in hardware design, power and sensing electronics, digital and embedded systems, various coding/scripting languages, manufacturing and circuit testing. I work year-round as a Technical Lead at the NASA Colorado Space Grant Consortium where we develop and implement engineering solutions to terrestrial and extra-terrestrial problems. I'm also a dedicated member of the CU Ultimate Frisbee team which competes at the Division 1 Level of College Sports.
             </p>
           </div>
 
           <!-- Primary Uplink Action Buttons (from original Hero) -->
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <a href="assets/docs/utkarsh-mandavilli-resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger border-2 border-blueprint-500 hover:border-blueprint-300 bg-blueprint-800 hover:bg-blueprint-500/30 text-white px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-150 shadow-[0_0_10px_rgba(0,180,216,0.2)]">
+            <a href="assets/docs/utkarsh-mandavilli-resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger border-2 border-blueprint-500 hover:border-purple-400 bg-blueprint-800 hover:bg-purple-500/20 text-white px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-150 shadow-[0_0_10px_rgba(0,180,216,0.2)]">
               RESUME [PDF] →
             </a>
-            <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+            <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/15 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
               LINKEDIN
             </a>
-            <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+            <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/15 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
               GITHUB
             </a>
-            <a href="mailto:utkarshm0101@gmail.com" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+            <a href="mailto:utkarshm0101@gmail.com" class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/15 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
               EMAIL
             </a>
-            <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
+            <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/15 text-blueprint-100 px-3.5 py-2 text-xs font-bold tracking-wider uppercase transition-colors">
               INSTAGRAM
             </a>
           </div>
 
           <!-- Gauges & Telemetry Readouts -->
           <div class="grid grid-cols-3 gap-3 border-t border-b border-blueprint-500/40 py-4">
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
               <span class="text-[10px] text-blueprint-300 block">CUSTOM PCBS</span>
               <span class="text-xl font-bold text-white">04 BOARDS</span>
               <span class="text-[9px] text-emerald-400 block mt-0.5">Altium Designer</span>
             </div>
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
               <span class="text-[10px] text-blueprint-300 block">LAB STUDIES</span>
-              <span class="text-xl font-bold text-blueprint-500">06 REPORTS</span>
+              <span class="text-xl font-bold text-purple-300">06 REPORTS</span>
               <span class="text-[9px] text-blueprint-300 block mt-0.5">ECEN 5730 SI/PDN</span>
             </div>
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30">
+            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
               <span class="text-[10px] text-blueprint-300 block">SPACE GRANT</span>
               <span class="text-xl font-bold text-white">TECH LEAD</span>
-              <span class="text-[9px] text-blueprint-300 block mt-0.5">NASA COSGC</span>
+              <span class="text-[9px] text-purple-300 block mt-0.5">NASA COSGC</span>
             </div>
           </div>
 
@@ -521,7 +525,7 @@
               <span>REAL-TIME ANALYTIC WAVEFORM: PDN DECOUPLING &amp; RETURN PATH INTEGRITY</span>
               <div class="flex items-center gap-2">
                 <span id="heroScopeReadout" class="text-blueprint-100/80 font-mono">Vpp: 1.80V | LIVE</span>
-                <button id="injectTransientBtn" type="button" class="border border-blueprint-500/70 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
+                <button id="injectTransientBtn" type="button" class="border border-blueprint-500/70 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
                   INJECT TRANSIENT
                 </button>
                 <button id="toggleHeroScopeBtn" type="button" class="border border-emerald-400/60 hover:bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
@@ -618,14 +622,14 @@
           CUSTOM PCB DESIGNS // ALTIUM HARDWARE FABRICATION
         </h2>
         <div class="flex-grow h-px bg-blueprint-500/40"></div>
-        <span class="text-xs text-blueprint-300">DOC-INDEX: ECEN-5730-PCB</span>
+        <span class="text-xs text-purple-300">DOC-INDEX: ECEN-5730-PCB</span>
       </div>
 
       <!-- 4 Custom Boards Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- Board 1: Altium Fundamentals -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-01">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-01">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-01</span>
@@ -665,14 +669,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">EDA: <strong class="text-white">Altium Designer</strong></span>
-            <a href="assets/docs/boards/board-1.pdf" target="_blank" data-pdf-title="Board 1: Altium Fundamentals" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/boards/board-1.pdf" target="_blank" data-pdf-title="Board 1: Altium Fundamentals" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW DESIGN [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Board 2: Layout Practices Comparison -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-02">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-02">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-02</span>
@@ -713,14 +717,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">TOPOLOGY: <strong class="text-white">Mirrored 555 Timer</strong></span>
-            <a href="assets/docs/boards/board-2.pdf" target="_blank" data-pdf-title="Board 2: Layout Practices Comparison" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/boards/board-2.pdf" target="_blank" data-pdf-title="Board 2: Layout Practices Comparison" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW DESIGN [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Board 3: Custom Arduino Microcontroller -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-03">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-03">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-03</span>
@@ -762,14 +766,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">CORE: <strong class="text-white">ATMEGA + USB</strong></span>
-            <a href="assets/docs/boards/board-3.pdf" target="_blank" data-pdf-title="Board 3: Custom Arduino Microcontroller" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/boards/board-3.pdf" target="_blank" data-pdf-title="Board 3: Custom Arduino Microcontroller" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW DESIGN [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Board 4 -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-04">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="pcb-card-04">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>PROJECT CODE: PCB-ECEN-04</span>
@@ -811,7 +815,7 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">FOCUS: <strong class="text-white">SI / PDN / Thermal</strong></span>
-            <a href="assets/docs/boards/board-4.pdf" target="_blank" data-pdf-title="Board 4: Advanced PCB Design" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/boards/board-4.pdf" target="_blank" data-pdf-title="Board 4: Advanced PCB Design" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW DESIGN [PDF] →
             </a>
           </div>
@@ -907,14 +911,14 @@
           ACTIVE PAYLOADS // LABORATORY PROJECTS &amp; REPORTS
         </h2>
         <div class="flex-grow h-px bg-blueprint-500/40"></div>
-        <span class="text-xs text-blueprint-300">DOC-INDEX: ECEN-5730-LABS</span>
+        <span class="text-xs text-purple-300">DOC-INDEX: ECEN-5730-LABS</span>
       </div>
 
       <!-- 6 Lab Cards Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Lab 1: 555 Timer Comparison -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-01">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-01">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-01</span>
@@ -938,14 +942,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">INSTRUMENT: <strong class="text-white">Keysight Scope</strong></span>
-            <a href="assets/docs/labs/lab-1.pdf" target="_blank" data-pdf-title="Lab 1: 555 Timer Comparison" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-1.pdf" target="_blank" data-pdf-title="Lab 1: 555 Timer Comparison" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Lab 5: Voltage Droop & Decoupling Capacitors -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-05">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-05">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-05</span>
@@ -969,14 +973,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">TEST CIRCUIT: <strong class="text-white">Slammer Load</strong></span>
-            <a href="assets/docs/labs/lab-5.pdf" target="_blank" data-pdf-title="Lab 5: Voltage Droop &amp; Decoupling Capacitors" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-5.pdf" target="_blank" data-pdf-title="Lab 5: Voltage Droop &amp; Decoupling Capacitors" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Lab 9: Cross Talk & Return Planes -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-09">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-09">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-09</span>
@@ -1015,14 +1019,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">PHENOMENON: <strong class="text-white">NEXT / FEXT</strong></span>
-            <a href="assets/docs/labs/lab-9.pdf" target="_blank" data-pdf-title="Lab 9: Cross Talk &amp; Return Planes" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-9.pdf" target="_blank" data-pdf-title="Lab 9: Cross Talk &amp; Return Planes" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Lab 11 & 12: Trace Resistance & Current Limitations -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-11-12">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-11-12">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-11/12</span>
@@ -1057,14 +1061,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">METRIC: <strong class="text-white">mΩ / Max Current</strong></span>
-            <a href="assets/docs/labs/lab-11-12.pdf" target="_blank" data-pdf-title="Lab 11 &amp; 12: Trace Resistance &amp; Current Limitations" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-11-12.pdf" target="_blank" data-pdf-title="Lab 11 &amp; 12: Trace Resistance &amp; Current Limitations" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Lab 18: Inrush Currents -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-18">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-18">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-18</span>
@@ -1088,14 +1092,14 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">TECHNIQUE: <strong class="text-white">Diff Probing</strong></span>
-            <a href="assets/docs/labs/lab-18.pdf" target="_blank" data-pdf-title="Lab 18: Inrush Currents" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-18.pdf" target="_blank" data-pdf-title="Lab 18: Inrush Currents" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
         </article>
 
         <!-- Lab 21: Voltages from Devices Under Test -->
-        <article class="border border-blueprint-500/50 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-21">
+        <article class="border border-blueprint-500/50 hover:border-purple-400/75 bg-blueprint-950/60 backdrop-blur-[3px] hover:bg-blueprint-900/70 transition-all p-5 flex flex-col justify-between group" data-purpose="lab-card-21">
           <div>
             <div class="flex justify-between items-start text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-3">
               <span>LAB CODE: ECEN-LAB-21</span>
@@ -1119,7 +1123,7 @@
           </div>
           <div class="border-t border-blueprint-500/20 pt-3 flex items-center justify-between text-[11px]">
             <span class="text-blueprint-300">MODEL: <strong class="text-white">V_TH &amp; R_TH</strong></span>
-            <a href="assets/docs/labs/lab-21.pdf" target="_blank" data-pdf-title="Lab 21: Voltages from Devices Under Test" class="pdf-trigger border border-blueprint-500 hover:bg-blueprint-500/25 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
+            <a href="assets/docs/labs/lab-21.pdf" target="_blank" data-pdf-title="Lab 21: Voltages from Devices Under Test" class="pdf-trigger border border-blueprint-500 hover:border-purple-400 hover:bg-purple-500/20 text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors">
               VIEW REPORT [PDF] →
             </a>
           </div>
@@ -1192,11 +1196,11 @@
           INSTRUMENTATION &amp; TECHNICAL SKILLS MATRIX
         </h2>
         <div class="flex-grow h-px bg-blueprint-500/40"></div>
-        <span class="text-xs text-blueprint-300">STD-CU-ECEN-5730</span>
+        <span class="text-xs text-purple-300">STD-CU-ECEN-5730</span>
       </div>
 
       <!-- Specification Matrix Styled Table -->
-      <div class="border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] overflow-x-auto">
+      <div class="border border-blueprint-500/60 hover:border-purple-400/75 transition-colors bg-blueprint-950/60 backdrop-blur-[3px] overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse spec-table" data-purpose="competency-table">
           <thead>
             <tr class="bg-blueprint-800/80 text-white font-sans uppercase tracking-wider text-[11px]">
@@ -1208,7 +1212,7 @@
           <tbody class="divide-y divide-blueprint-500/20 text-blueprint-100">
             <tr>
               <td class="font-bold text-white">
-                <span class="text-blueprint-500 font-mono mr-2">01.</span>PCB Design Tools
+                <span class="text-purple-400 font-mono mr-2">01.</span>PCB Design Tools
               </td>
               <td>
                 <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
@@ -1221,7 +1225,7 @@
             </tr>
             <tr>
               <td class="font-bold text-white">
-                <span class="text-blueprint-500 font-mono mr-2">02.</span>Signal Integrity &amp; Analysis
+                <span class="text-purple-400 font-mono mr-2">02.</span>Signal Integrity &amp; Analysis
               </td>
               <td>
                 <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
@@ -1231,11 +1235,11 @@
                   <li>• Return Path Management</li>
                 </ul>
               </td>
-              <td class="text-right text-emerald-300 font-bold">LAB VERIFIED</td>
+              <td class="text-right text-purple-300 font-bold">LAB VERIFIED</td>
             </tr>
             <tr>
               <td class="font-bold text-white">
-                <span class="text-blueprint-500 font-mono mr-2">03.</span>Measurement &amp; Testing
+                <span class="text-purple-400 font-mono mr-2">03.</span>Measurement &amp; Testing
               </td>
               <td>
                 <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
@@ -1249,7 +1253,7 @@
             </tr>
             <tr>
               <td class="font-bold text-white">
-                <span class="text-blueprint-500 font-mono mr-2">04.</span>Hardware Design
+                <span class="text-purple-400 font-mono mr-2">04.</span>Hardware Design
               </td>
               <td>
                 <ul class="flex flex-wrap gap-x-4 gap-y-1 text-blueprint-100/90">
@@ -1327,7 +1331,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
       <!-- Academic & Activities Log (Left 5 cols) -->
-      <section class="lg:col-span-5 border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] p-5 flex flex-col justify-between" data-purpose="academic-log">
+      <section class="lg:col-span-5 border border-blueprint-500/60 hover:border-purple-400/75 transition-colors bg-blueprint-950/60 backdrop-blur-[3px] p-5 flex flex-col justify-between" data-purpose="academic-log">
         <div>
           <div class="text-[10px] text-blueprint-300 tracking-widest uppercase border-b border-blueprint-500/30 pb-2 mb-3">
             ACADEMIC LOG // ACTIVITIES &amp; LEADERSHIP
@@ -1336,7 +1340,7 @@
             University of Colorado-Boulder
           </h3>
           <p class="text-xs text-blueprint-300 mb-4">
-            Junior Pursuing BS &amp; MS in Electrical Engineering • Digital, Analog, Embedded Systems &amp; Manufacturing
+            Senior Pursuing BS &amp; MS in Electrical Engineering • Business Minor (Leeds School of Business)
           </p>
 
           <div class="space-y-3 mt-4 text-xs">
@@ -1354,7 +1358,7 @@
             </div>
             <div class="p-3 bg-blueprint-950/50 border-l-2 border-blueprint-500">
               <span class="text-white font-bold block">Full Technical Curriculum Vitae:</span>
-              <a href="assets/docs/utkarsh-mandavilli-resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger text-blueprint-500 hover:text-blueprint-300 underline text-[11px] inline-block mt-1">
+              <a href="assets/docs/utkarsh-mandavilli-resume.pdf" target="_blank" data-pdf-title="Utkarsh Mandavilli - Resume" class="pdf-trigger text-blueprint-300 hover:text-purple-300 underline text-[11px] inline-block mt-1">
                 Open Utkarsh Mandavilli - Resume.pdf →
               </a>
             </div>
@@ -1368,70 +1372,72 @@
       </section>
 
       <!-- Communication Link / Contact Section (Right 7 cols) -->
-      <section class="lg:col-span-7 border border-blueprint-500/60 bg-blueprint-950/60 backdrop-blur-[3px] p-5" data-purpose="contact-form-section" id="contact">
+      <section class="lg:col-span-7 border border-blueprint-500/60 hover:border-purple-400/75 transition-colors bg-blueprint-950/60 backdrop-blur-[3px] p-5" data-purpose="contact-form-section" id="contact">
         <div class="flex justify-between items-center text-[10px] text-blueprint-300 border-b border-blueprint-500/30 pb-2 mb-4">
-          <span>TRANSMITTER UPLINK // COMM CHANNEL 01</span>
+          <span class="text-purple-300">TRANSMITTER UPLINK // COMM CHANNEL 01</span>
           <span class="text-blueprint-500 font-mono">STATUS: DUPLEX RX/TX ONLINE</span>
         </div>
         <h3 class="text-xl font-sans font-bold text-white uppercase tracking-wider mb-2">
           Get in Touch // Direct Comm Links
         </h3>
         <p class="text-xs text-blueprint-300 mb-4">
-          Connect directly via any verified channel below, or initialize an email transmission directly to <span class="text-white font-bold">utkarshm0101@gmail.com</span>.
+          Connect directly via any verified channel below, or transmit a direct message to <span class="text-white font-bold">utkarshm0101@gmail.com</span>.
         </p>
 
         <!-- Direct Contact Channels from Original Website -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs">
-          <div class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col justify-between">
+          <div class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-purple-400 transition-colors flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[9px] text-blueprint-300 uppercase">EMAIL</span>
-              <button id="copyEmailBtn" type="button" class="text-[9px] border border-blueprint-500/50 hover:border-blueprint-300 hover:bg-blueprint-500/20 text-blueprint-300 px-1.5 py-0.5 uppercase transition-colors">
+              <button id="copyEmailBtn" type="button" class="text-[9px] border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-1.5 py-0.5 uppercase transition-colors">
                 COPY
               </button>
             </div>
-            <a href="mailto:utkarshm0101@gmail.com" class="text-white font-bold mt-0.5 break-all hover:text-blueprint-300 transition-colors">utkarshm0101@gmail.com</a>
+            <a href="mailto:utkarshm0101@gmail.com" class="text-white font-bold mt-0.5 break-all hover:text-purple-300 transition-colors">utkarshm0101@gmail.com</a>
           </div>
-          <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+          <a href="https://www.linkedin.com/in/utkarsh-mandavilli/" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-purple-400 transition-colors flex flex-col">
             <span class="text-[9px] text-blueprint-300 uppercase">LINKEDIN</span>
             <span class="text-white font-bold mt-0.5">linkedin.com/in/utkarsh-mandavilli</span>
           </a>
-          <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+          <a href="https://github.com/utkarshm0101" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-purple-400 transition-colors flex flex-col">
             <span class="text-[9px] text-blueprint-300 uppercase">GITHUB</span>
             <span class="text-white font-bold mt-0.5">github.com/utkarshm0101</span>
           </a>
-          <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-blueprint-300 transition-colors flex flex-col">
+          <a href="https://www.instagram.com/lowkey_utkarsh" target="_blank" rel="noopener noreferrer" class="p-3 bg-blueprint-950/70 border border-blueprint-500/40 hover:border-purple-400 transition-colors flex flex-col">
             <span class="text-[9px] text-blueprint-300 uppercase">INSTAGRAM</span>
             <span class="text-white font-bold mt-0.5">@lowkey_utkarsh</span>
           </a>
         </div>
 
-        <!-- Drafting Styled Form (Dispatches to mailto:utkarshm0101@gmail.com) -->
-        <form id="contactForm" class="space-y-4" data-purpose="inquiry-form">
+        <!-- Drafting Styled Form (Dispatches via Web3Forms) -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4" data-purpose="inquiry-form">
+          <input type="hidden" name="access_key" value="dc037ef7-4f00-4730-abb2-8dde02050b90" />
+          <input type="hidden" name="from_name" value="Utkarsh Portfolio Comm Link" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="senderName" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">CALL SIGN / TRANSMITTER NAME</label>
-              <input id="senderName" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Your Name / Organization" type="text" required />
+              <input id="senderName" name="name" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Your Name / Organization" type="text" required />
             </div>
             <div>
-              <label for="inquiryTopic" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">TOPIC OF INQUIRY // PAYLOAD CATEGORY</label>
-              <select id="inquiryTopic" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono">
-                <option>Electrical Engineering / PCB Hardware Role</option>
-                <option>Embedded Systems / Space Grant Collaboration</option>
-                <option>Lab Reports / ECEN 5730 Discussion</option>
-                <option>General Inquiry</option>
-              </select>
+              <label for="senderEmail" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">RETURN CHANNEL (YOUR EMAIL)</label>
+              <input id="senderEmail" name="email" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="you@domain.com" type="email" required />
             </div>
           </div>
           <div>
+            <label for="inquiryTopic" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">TOPIC OF INQUIRY // PAYLOAD CATEGORY</label>
+            <input id="inquiryTopic" name="topic" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="e.g. Hardware Engineering Role, Project Collaboration, Lab Inquiry" type="text" required />
+          </div>
+          <div>
             <label for="senderMessage" class="block text-[10px] uppercase tracking-wider text-blueprint-300 mb-1">PAYLOAD TRANSMISSION (MESSAGE CONTENTS)</label>
-            <textarea id="senderMessage" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Write your message for Utkarsh..." rows="3" required></textarea>
+            <textarea id="senderMessage" name="message" class="w-full bg-blueprint-950/80 border border-blueprint-500/60 focus:border-blueprint-300 focus:ring-0 text-white text-xs px-3 py-2 font-mono" placeholder="Write your message for Utkarsh..." rows="3" required></textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div id="formStatus" class="text-[10px] text-blueprint-300/70">
-              TARGET: utkarshm0101@gmail.com • PROTOCOL: MAILTO UPLINK
+              TARGET: utkarshm0101@gmail.com • PROTOCOL: WEB3FORMS HTTPS
             </div>
-            <button class="border-2 border-blueprint-500 hover:border-blueprint-300 bg-blueprint-800 hover:bg-blueprint-500/30 text-white px-6 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-200 shadow-[0_0_10px_rgba(0,180,216,0.2)]" type="submit">
-              TRANSMIT PACKET [EMAIL] →
+            <button id="submitPacketBtn" class="border-2 border-blueprint-500 hover:border-purple-400 bg-blueprint-800 hover:bg-purple-500/20 text-white px-6 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-200 shadow-[0_0_10px_rgba(0,180,216,0.2)]" type="submit">
+              TRANSMIT PACKET [SEND] →
             </button>
           </div>
         </form>
@@ -1491,7 +1497,7 @@
         <div class="md:col-span-3 p-4 flex flex-col justify-between bg-blueprint-900/30">
           <div>
             <span class="text-[9px] text-blueprint-300 uppercase block mb-1">PROJECT IDENTITY</span>
-            <span class="font-bold text-white uppercase text-sm block">ELECTRICAL ENGINEERING &amp; PCB HARDWARE ARCHIVE</span>
+            <span class="font-bold text-white uppercase text-sm block">INTELLECTUAL ARCHIVE</span>
             <span class="text-[10px] text-blueprint-300 block mt-1">LOCATION: BOULDER, COLORADO</span>
           </div>
           <div class="mt-4 text-[10px] text-blueprint-300">
@@ -1504,10 +1510,11 @@
         <div class="md:col-span-5 grid grid-cols-3 divide-x divide-blueprint-500/80 text-[10px]">
           <!-- Column A -->
           <div class="divide-y divide-blueprint-500/80 flex flex-col">
-            <div class="p-2">
+            <div class="p-2 flex-1 flex flex-col justify-between">
               <span class="text-[8px] text-blueprint-300 uppercase block">DRAWN BY</span>
-              <span class="font-bold text-white block">U. MANDAVILLI</span>
-              <img src="assets/images/utkarsh-mandavilli.png" alt="Utkarsh Mandavilli Signature" class="h-5 mt-1 object-contain invert opacity-85" />
+              <div class="mt-1 pb-1 border-b border-dashed border-blueprint-500/40">
+                <img src="assets/images/utkarsh-mandavilli.png" alt="Utkarsh Mandavilli Signature" class="h-7 w-full object-contain object-left" />
+              </div>
             </div>
             <div class="p-2">
               <span class="text-[8px] text-blueprint-300 uppercase block">AFFILIATION</span>
@@ -1515,7 +1522,7 @@
             </div>
             <div class="p-2 bg-blueprint-900/40">
               <span class="text-[8px] text-blueprint-300 uppercase block">CAD TOOL</span>
-              <span class="font-mono text-white block">ALTIUM / KEYSIGHT</span>
+              <span class="font-mono text-white block">ALTIUM</span>
             </div>
           </div>
           <!-- Column B -->
@@ -1530,13 +1537,13 @@
             </div>
             <div class="p-2 bg-blueprint-900/40">
               <span class="text-[8px] text-blueprint-300 uppercase block">REVISION</span>
-              <span class="font-bold text-blueprint-500 block text-sm">REV: 2.0</span>
+              <span class="font-bold text-purple-300 block text-sm">REV: 2.0</span>
             </div>
           </div>
           <!-- Column C (Drawing Identification No.) -->
           <div class="p-3 flex flex-col justify-between bg-blueprint-800/40">
             <div>
-              <span class="text-[8px] text-blueprint-300 uppercase block tracking-wider">DRAWING NUMBER</span>
+              <span class="text-[8px] text-purple-300 uppercase block tracking-wider">DRAWING NUMBER</span>
               <span class="font-bold text-white text-xs sm:text-sm block tracking-widest mt-1">
                 UM-EE-2026
               </span>
