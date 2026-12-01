@@ -536,6 +536,69 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLab11Step();
   }
 
+  // Research Card 1: FRED 3-Phase Duty Cycle Interactive State
+  const fredSvg = document.getElementById('fredSvg');
+  const fredHeaterPulse = document.getElementById('fredHeaterPulse');
+  const fredDataPulse = document.getElementById('fredDataPulse');
+  const fredAirPulse = document.getElementById('fredAirPulse');
+  const fredStateLabel = document.getElementById('fredStateLabel');
+  const fredCaption = document.getElementById('fredCaption');
+  const fredPhases = [
+    { label: 'PHASE 1: WAKE & PURGE', caption: 'FIG 4.1: PHASE 1 — TPL5110 WAKE & DRV8871 AIR PURGE (CLICK TO STEP)', color: '#34d399' },
+    { label: 'PHASE 2: PRE-HEAT & SAMPLE', caption: 'FIG 4.1: PHASE 2 — SI3865 5V HEATERS + 100x ADC/UART SAMPLE (CLICK TO STEP)', color: '#fbbf24' },
+    { label: 'PHASE 3: LOG & SLEEP', caption: 'FIG 4.1: PHASE 3 — RTC/SD LOGGING + DONE SIGNAL TO TPL5110 (CLICK TO STEP)', color: '#c084fc' },
+  ];
+  let fredPhaseIdx = 0;
+  function applyFredPhase() {
+    const p = fredPhases[fredPhaseIdx];
+    if (fredStateLabel) {
+      fredStateLabel.textContent = p.label;
+      fredStateLabel.setAttribute('fill', p.color);
+    }
+    if (fredCaption) fredCaption.textContent = p.caption;
+  }
+  if (fredSvg) {
+    fredSvg.addEventListener('click', () => {
+      fredPhaseIdx = (fredPhaseIdx + 1) % fredPhases.length;
+      applyFredPhase();
+    });
+    applyFredPhase();
+  }
+
+  // Research Card 2: STELLA VIS+NIR Spectral Reflectance Interactive State
+  const stellaSvg = document.getElementById('stellaSvg');
+  const stellaReflectCurve = document.getElementById('stellaReflectCurve');
+  const stellaScanLine = document.getElementById('stellaScanLine');
+  const stellaScanDot = document.getElementById('stellaScanDot');
+  const stellaStatusText = document.getElementById('stellaStatusText');
+  const stellaCaption = document.getElementById('stellaCaption');
+  const stellaHealthyPts = [[44, 105], [84, 101], [128, 87], [170, 104], [208, 105], [244, 68], [284, 35], [336, 31], [398, 33]];
+  const stellaStressedPts = [[44, 96], [84, 92], [128, 86], [170, 84], [208, 85], [244, 73], [284, 58], [336, 54], [398, 56]];
+  let stellaStressed = false;
+  function applyStellaMode() {
+    const pts = stellaStressed ? stellaStressedPts : stellaHealthyPts;
+    if (stellaReflectCurve) {
+      stellaReflectCurve.setAttribute('d', `M ${pts.map(([x, y]) => `${x},${y}`).join(' L ')}`);
+      stellaReflectCurve.setAttribute('stroke', stellaStressed ? '#f87171' : '#00B4D8');
+    }
+    if (stellaStatusText) {
+      stellaStatusText.textContent = stellaStressed ? 'DROUGHT STRESSED // NDVI: 0.31' : 'HEALTHY CANOPY // NDVI: 0.74';
+      stellaStatusText.setAttribute('fill', stellaStressed ? '#f87171' : '#34d399');
+    }
+    if (stellaCaption) {
+      stellaCaption.textContent = stellaStressed
+        ? 'FIG 4.2: STRESSED SIGNATURE — ELEVATED RED / REDUCED NIR (CLICK TO TOGGLE)'
+        : 'FIG 4.2: LIVE VIS+NIR SPECTRAL REFLECTANCE & NDVI RESPONSE (CLICK TO TOGGLE STRESS)';
+    }
+  }
+  if (stellaSvg) {
+    stellaSvg.addEventListener('click', () => {
+      stellaStressed = !stellaStressed;
+      applyStellaMode();
+    });
+    applyStellaMode();
+  }
+
   function lerpPoint(pts, u) {
     const segCount = pts.length - 1;
     const scaled = Math.max(0, Math.min(segCount - 0.0001, u * segCount));
@@ -687,6 +750,32 @@ document.addEventListener('DOMContentLoaded', () => {
       const x = 42 + ((t * speed + idx * 55) % 216);
       dot.setAttribute('cx', x.toFixed(1));
     });
+
+    // Research Card 1: FRED 10-pin interconnect pulses (5V Heater, UART/ADC, Air/DONE)
+    const uFred = (t * 0.7) % 1;
+    if (fredHeaterPulse) {
+      fredHeaterPulse.setAttribute('cx', (176 + uFred * 68).toFixed(1));
+      fredHeaterPulse.setAttribute('opacity', fredPhaseIdx === 1 ? '1' : '0.35');
+    }
+    if (fredDataPulse) {
+      fredDataPulse.setAttribute('cx', (244 - ((uFred + 0.3) % 1) * 68).toFixed(1));
+      fredDataPulse.setAttribute('opacity', fredPhaseIdx === 1 || fredPhaseIdx === 2 ? '1' : '0.45');
+    }
+    if (fredAirPulse) {
+      fredAirPulse.setAttribute('cx', (176 + ((uFred + 0.55) % 1) * 68).toFixed(1));
+      fredAirPulse.setAttribute('opacity', fredPhaseIdx === 0 || fredPhaseIdx === 2 ? '1' : '0.35');
+    }
+
+    // Research Card 2: STELLA VIS+NIR spectral wavelength sweep cursor
+    if (stellaScanLine && stellaScanDot) {
+      const uStella = (t * 0.24) % 1;
+      const pts = stellaStressed ? stellaStressedPts : stellaHealthyPts;
+      const [sx, sy] = lerpPoint(pts, uStella);
+      stellaScanLine.setAttribute('x1', sx.toFixed(1));
+      stellaScanLine.setAttribute('x2', sx.toFixed(1));
+      stellaScanDot.setAttribute('cx', sx.toFixed(1));
+      stellaScanDot.setAttribute('cy', sy.toFixed(1));
+    }
   }
 
   // =========================================================================
