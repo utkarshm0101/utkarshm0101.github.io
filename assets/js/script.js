@@ -536,7 +536,146 @@ document.addEventListener('DOMContentLoaded', () => {
     applyLab11Step();
   }
 
-  // Research Card 1: FRED 3-Phase Duty Cycle Interactive State
+  // Research Card 1: Medtronic Sonicision 7 Wireless Supercapacitor Power System
+  const medtronicSvg = document.getElementById('medtronicSvg');
+  const medtronicMode1Btn = document.getElementById('medtronicMode1Btn');
+  const medtronicMode2Btn = document.getElementById('medtronicMode2Btn');
+  const medtronicUvloBtn = document.getElementById('medtronicUvloBtn');
+  const medtronicLiveReadout = document.getElementById('medtronicLiveReadout');
+  const medtronicScopeTitle = document.getElementById('medtronicScopeTitle');
+  const medtronicScopeSub = document.getElementById('medtronicScopeSub');
+  const medtronicFaultAlert = document.getElementById('medtronicFaultAlert');
+  const medtronicScopeCanvas = document.getElementById('medtronicScopeCanvas');
+  const medtronicTxPulse = document.getElementById('medtronicTxPulse');
+  const medtronicEspPulse = document.getElementById('medtronicEspPulse');
+  const medtronicChargePulse = document.getElementById('medtronicChargePulse');
+  const medtronicLoadPulse = document.getElementById('medtronicLoadPulse');
+  const medtronicStateLabel = document.getElementById('medtronicStateLabel');
+  const medtronicStateBox = document.getElementById('medtronicStateBox');
+  const medtronicOledBox = document.getElementById('medtronicOledBox');
+  const medtronicLoadBox = document.getElementById('medtronicLoadBox');
+  const medtronicLoadSub = document.getElementById('medtronicLoadSub');
+  const medtronicBaseReadout = document.getElementById('medtronicBaseReadout');
+  const medtronicCaption = document.getElementById('medtronicCaption');
+
+  // 0 = Mode 1 (40W Pulsed Discharge), 1 = Mode 2 (Wireless 3A Charge)
+  let medtronicModeIdx = 0;
+  let medtronicUvloFault = false;
+
+  function applyMedtronicMode() {
+    const isCharge = medtronicModeIdx === 1;
+    const isFault = !isCharge && medtronicUvloFault;
+
+    if (medtronicMode1Btn) {
+      medtronicMode1Btn.className = !isCharge
+        ? 'border border-emerald-400/70 bg-emerald-400/15 text-emerald-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors'
+        : 'border border-blueprint-500/60 hover:border-blueprint-300 text-blueprint-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors';
+    }
+    if (medtronicMode2Btn) {
+      medtronicMode2Btn.className = isCharge
+        ? 'border border-blueprint-400 bg-blueprint-500/20 text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors'
+        : 'border border-blueprint-500/60 hover:border-blueprint-300 text-blueprint-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors';
+    }
+    if (medtronicUvloBtn) {
+      medtronicUvloBtn.classList.toggle('hidden', isCharge);
+      medtronicUvloBtn.textContent = isFault ? 'UVLO FAULT (<8.0V): ON' : 'UVLO FAULT (<8.0V): OFF';
+      medtronicUvloBtn.className = isFault
+        ? 'border border-red-400 bg-red-500/20 text-red-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors'
+        : 'border border-amber-400/60 hover:border-red-400 text-amber-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors';
+    }
+
+    if (medtronicFaultAlert) medtronicFaultAlert.classList.toggle('hidden', !isFault);
+
+    if (medtronicStateLabel) {
+      if (isCharge) {
+        medtronicStateLabel.textContent = 'MODE 2: WIRELESS 3A CHARGE (11.4V CV)';
+        medtronicStateLabel.setAttribute('fill', '#00B4D8');
+      } else if (isFault) {
+        medtronicStateLabel.textContent = '! LOW VOLTAGE FAULT (<8.0V) // LOAD CUTOFF';
+        medtronicStateLabel.setAttribute('fill', '#f87171');
+      } else {
+        medtronicStateLabel.textContent = 'MODE 1: 40W ACTIVATIONS (3s ON / 5s OFF)';
+        medtronicStateLabel.setAttribute('fill', '#34d399');
+      }
+    }
+    if (medtronicStateBox) {
+      medtronicStateBox.setAttribute('stroke', isFault ? '#f87171' : isCharge ? '#00B4D8' : '#134074');
+    }
+    if (medtronicOledBox) {
+      medtronicOledBox.setAttribute('stroke', isFault ? '#f87171' : isCharge ? '#00B4D8' : '#34d399');
+    }
+    if (medtronicLoadBox) {
+      medtronicLoadBox.setAttribute('stroke', isFault ? '#f87171' : isCharge ? '#134074' : '#34d399');
+    }
+    if (medtronicLoadSub) {
+      medtronicLoadSub.textContent = isFault
+        ? 'UVLO TRIPPED • 0.00V'
+        : isCharge
+          ? 'IDLE • DOCKED ON PAD'
+          : '3s ON / 5s OFF • ACTIVE';
+      medtronicLoadSub.setAttribute('fill', isFault ? '#f87171' : '#90E0EF');
+    }
+    if (medtronicBaseReadout) {
+      medtronicBaseReadout.textContent = isFault
+        ? 'LOW VOLT FAULT!'
+        : isCharge
+          ? 'CHARGING • 4m37s'
+          : 'DISCHARGING • 40W';
+      medtronicBaseReadout.setAttribute('fill', isFault ? '#f87171' : isCharge ? '#00B4D8' : '#34d399');
+    }
+
+    if (medtronicScopeTitle && medtronicScopeSub) {
+      if (isCharge) {
+        medtronicScopeTitle.textContent = 'SCOPE CH1: V_PACK (8.54V → 11.4V) • TARGET: 10.997V';
+        medtronicScopeSub.textContent = 'POC FIG 8 • 3A WIRELESS (4m37s)';
+      } else if (isFault) {
+        medtronicScopeTitle.textContent = 'SCOPE CH1: V_PACK (<8.0V) • CH2: V_OUT (0.00V)';
+        medtronicScopeSub.textContent = 'UVLO CUTOFF ACTIVE';
+      } else {
+        medtronicScopeTitle.textContent = 'SCOPE CH1: V_PACK (BLUE) • CH2: V_OUT (GREEN)';
+        medtronicScopeSub.textContent = 'REAL-TIME 3s ON / 5s OFF';
+      }
+    }
+
+    if (medtronicCaption) {
+      medtronicCaption.textContent = isCharge
+        ? 'FIG 4.1: MODE 2 — WIRELESS 3A CHARGE CURVE (POC REPORT REPLENISHMENT)'
+        : isFault
+          ? 'FIG 4.1: MODE 1 — LOW VOLTAGE FAULT (<8.0V) TRIPPED, V_OUT DROPPED TO 0V'
+          : 'FIG 4.1: MODE 1 — REAL-TIME 40W PULSED ACTIVATION SCOPE (TOGGLE UVLO ABOVE)';
+    }
+  }
+
+  if (medtronicMode1Btn) {
+    medtronicMode1Btn.addEventListener('click', () => {
+      medtronicModeIdx = 0;
+      applyMedtronicMode();
+    });
+  }
+  if (medtronicMode2Btn) {
+    medtronicMode2Btn.addEventListener('click', () => {
+      medtronicModeIdx = 1;
+      applyMedtronicMode();
+    });
+  }
+  if (medtronicUvloBtn) {
+    medtronicUvloBtn.addEventListener('click', () => {
+      if (medtronicModeIdx !== 0) return;
+      medtronicUvloFault = !medtronicUvloFault;
+      applyMedtronicMode();
+    });
+  }
+  if (medtronicSvg) {
+    medtronicSvg.addEventListener('click', () => {
+      medtronicModeIdx = (medtronicModeIdx + 1) % 2;
+      applyMedtronicMode();
+    });
+  }
+  if (medtronicSvg || medtronicMode1Btn) {
+    applyMedtronicMode();
+  }
+
+  // Research Card 2: FRED 3-Phase Duty Cycle Interactive State
   const fredSvg = document.getElementById('fredSvg');
   const fredHeaterPulse = document.getElementById('fredHeaterPulse');
   const fredDataPulse = document.getElementById('fredDataPulse');
@@ -544,9 +683,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const fredStateLabel = document.getElementById('fredStateLabel');
   const fredCaption = document.getElementById('fredCaption');
   const fredPhases = [
-    { label: 'PHASE 1: WAKE & PURGE', caption: 'FIG 4.1: PHASE 1 — TPL5110 WAKE & DRV8871 AIR PURGE (CLICK TO STEP)', color: '#34d399' },
-    { label: 'PHASE 2: PRE-HEAT & SAMPLE', caption: 'FIG 4.1: PHASE 2 — SI3865 5V HEATERS + 100x ADC/UART SAMPLE (CLICK TO STEP)', color: '#fbbf24' },
-    { label: 'PHASE 3: LOG & SLEEP', caption: 'FIG 4.1: PHASE 3 — RTC/SD LOGGING + DONE SIGNAL TO TPL5110 (CLICK TO STEP)', color: '#c084fc' },
+    { label: 'PHASE 1: WAKE & PURGE', caption: 'FIG 4.2: PHASE 1 — TPL5110 WAKE & DRV8871 AIR PURGE (CLICK TO STEP)', color: '#34d399' },
+    { label: 'PHASE 2: PRE-HEAT & SAMPLE', caption: 'FIG 4.2: PHASE 2 — SI3865 5V HEATERS + 100x ADC/UART SAMPLE (CLICK TO STEP)', color: '#fbbf24' },
+    { label: 'PHASE 3: LOG & SLEEP', caption: 'FIG 4.2: PHASE 3 — RTC/SD LOGGING + DONE SIGNAL TO TPL5110 (CLICK TO STEP)', color: '#c084fc' },
   ];
   let fredPhaseIdx = 0;
   function applyFredPhase() {
@@ -565,7 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFredPhase();
   }
 
-  // Research Card 2: STELLA VIS+NIR Spectral Reflectance Interactive State
+  // Research Card 3: STELLA VIS+NIR Spectral Reflectance Interactive State
   const stellaSvg = document.getElementById('stellaSvg');
   const stellaReflectCurve = document.getElementById('stellaReflectCurve');
   const stellaScanLine = document.getElementById('stellaScanLine');
@@ -587,8 +726,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (stellaCaption) {
       stellaCaption.textContent = stellaStressed
-        ? 'FIG 4.2: STRESSED SIGNATURE — ELEVATED RED / REDUCED NIR (CLICK TO TOGGLE)'
-        : 'FIG 4.2: LIVE VIS+NIR SPECTRAL REFLECTANCE & NDVI RESPONSE (CLICK TO TOGGLE STRESS)';
+        ? 'FIG 4.3: STRESSED SIGNATURE — ELEVATED RED / REDUCED NIR (CLICK TO TOGGLE)'
+        : 'FIG 4.3: LIVE VIS+NIR SPECTRAL REFLECTANCE & NDVI RESPONSE (CLICK TO TOGGLE STRESS)';
     }
   }
   if (stellaSvg) {
@@ -751,7 +890,31 @@ document.addEventListener('DOMContentLoaded', () => {
       dot.setAttribute('cx', x.toFixed(1));
     });
 
-    // Research Card 1: FRED 10-pin interconnect pulses (5V Heater, UART/ADC, Air/DONE)
+    // Research Card 1: Medtronic Wireless Power, Telemetry & Load Pulses
+    const uMed = (t * 0.75) % 1;
+    const isCharge = medtronicModeIdx === 1;
+    const isFault = !isCharge && medtronicUvloFault;
+    if (medtronicTxPulse) {
+      medtronicTxPulse.setAttribute('cx', (130 + uMed * 46).toFixed(1));
+      medtronicTxPulse.setAttribute('opacity', isCharge ? '1' : '0.2');
+    }
+    if (medtronicChargePulse) {
+      medtronicChargePulse.setAttribute('cx', (278 + ((uMed + 0.2) % 1) * 14).toFixed(1));
+      medtronicChargePulse.setAttribute('opacity', isCharge ? '1' : '0.2');
+    }
+    if (medtronicEspPulse) {
+      medtronicEspPulse.setAttribute('cx', (176 - ((uMed + 0.35) % 1) * 46).toFixed(1));
+      medtronicEspPulse.setAttribute('fill', isFault ? '#f87171' : '#c084fc');
+      medtronicEspPulse.setAttribute('opacity', '0.95');
+    }
+    if (medtronicLoadPulse) {
+      const cyclePhase = (t / 3.2) % 1;
+      const pulseOn = !isCharge && !isFault && cyclePhase < 0.375;
+      medtronicLoadPulse.setAttribute('cy', (66 + ((uMed + 0.15) % 1) * 10).toFixed(1));
+      medtronicLoadPulse.setAttribute('opacity', isFault ? '0' : pulseOn ? '1' : '0.25');
+    }
+
+    // Research Card 2: FRED 10-pin interconnect pulses (5V Heater, UART/ADC, Air/DONE)
     const uFred = (t * 0.7) % 1;
     if (fredHeaterPulse) {
       fredHeaterPulse.setAttribute('cx', (176 + uFred * 68).toFixed(1));
@@ -766,7 +929,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fredAirPulse.setAttribute('opacity', fredPhaseIdx === 0 || fredPhaseIdx === 2 ? '1' : '0.35');
     }
 
-    // Research Card 2: STELLA VIS+NIR spectral wavelength sweep cursor
+    // Research Card 3: STELLA VIS+NIR spectral wavelength sweep cursor
     if (stellaScanLine && stellaScanDot) {
       const uStella = (t * 0.24) % 1;
       const pts = stellaStressed ? stellaStressedPts : stellaHealthyPts;
@@ -1076,6 +1239,212 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.fillText(`I_LOAD:${iMa}mA  V_DUT:${vDut}V`, x0 + 8, 13);
   }
 
+  // --- Medtronic Connected Scope (Discharge Activations, UVLO Cutoff, PoC Charge Curve) ---
+  function drawMedtronicScope(t) {
+    if (!medtronicScopeCanvas) return;
+    const info = fitCanvas(medtronicScopeCanvas);
+    if (!info) return;
+    const { ctx, w, h } = info;
+    ctx.clearRect(0, 0, w, h);
+
+    const x0 = 32;
+    const x1 = w - 10;
+    const y0 = 14;
+    const y1 = h - 18;
+    const plotW = x1 - x0;
+    const plotH = y1 - y0;
+    const vToY = (v) => y1 - (Math.max(0, Math.min(12.2, v)) / 12.2) * plotH;
+
+    // Voltage grid & Y-axis labels (0V, 4V, 8V, 12V)
+    ctx.strokeStyle = 'rgba(19, 64, 116, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.font = '9px "JetBrains Mono", monospace';
+    [0, 4, 8, 12].forEach((v) => {
+      const y = vToY(v);
+      ctx.beginPath();
+      ctx.moveTo(x0, y);
+      ctx.lineTo(x1, y);
+      ctx.stroke();
+      ctx.fillStyle = '#90E0EF';
+      ctx.fillText(`${v}V`, 4, y + 3);
+    });
+
+    if (medtronicModeIdx === 1) {
+      // Mode 2: Mirror PoC Test Report Fig 8 (8.54V -> 11.4V wireless 3A charge, 10.997V 60-act target)
+      const yTarget = vToY(10.997);
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x0, yTarget);
+      ctx.lineTo(x1, yTarget);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('10.997V (7,200J TARGET)', x0 + 6, yTarget - 4);
+
+      // Compute realistic CC/CV charge curve from 8.54V to 11.4V
+      const vAtU = (u) => {
+        if (u <= 0.86) {
+          const k = u / 0.86;
+          return 8.54 + (11.22 - 8.54) * Math.pow(k, 0.92);
+        }
+        const tail = (u - 0.86) / 0.14;
+        return 11.22 + 0.18 * (1 - Math.exp(-tail * 3.2));
+      };
+
+      // Full reference trace (faint)
+      ctx.strokeStyle = 'rgba(0, 180, 216, 0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW; px += 2) {
+        const u = px / plotW;
+        const y = vToY(vAtU(u));
+        if (px === 0) ctx.moveTo(x0 + px, y);
+        else ctx.lineTo(x0 + px, y);
+      }
+      ctx.stroke();
+
+      // Sweeping active trace
+      const sweepU = prefersReducedMotion ? 0.82 : (t * 0.14) % 1;
+      ctx.strokeStyle = '#00B4D8';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let px = 0; px <= plotW * sweepU; px += 2) {
+        const u = px / plotW;
+        const y = vToY(vAtU(u));
+        if (px === 0) ctx.moveTo(x0 + px, y);
+        else ctx.lineTo(x0 + px, y);
+      }
+      ctx.stroke();
+
+      const curX = x0 + plotW * sweepU;
+      const curV = vAtU(sweepU);
+      const curY = vToY(curV);
+      ctx.fillStyle = '#CAF0F8';
+      ctx.beginPath();
+      ctx.arc(curX, curY, 3.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      const elapsedSec = Math.round(sweepU * 277);
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = String(elapsedSec % 60).padStart(2, '0');
+      const curA = sweepU < 0.86 ? '3.0A CC' : 'CV TAPER';
+      ctx.fillStyle = '#90E0EF';
+      ctx.fillText(`0:00`, x0, h - 4);
+      ctx.fillText(`4:37 (3A WIRELESS)`, x1 - 102, h - 4);
+      if (medtronicLiveReadout) {
+        medtronicLiveReadout.textContent = `V_PACK: ${curV.toFixed(2)}V • ${curA} • ${mins}:${secs} / 4:37`;
+        medtronicLiveReadout.className = 'text-[10px] font-mono text-blueprint-300';
+      }
+      return;
+    }
+
+    // Mode 1: Real-time 40W Pulsed Discharge (3s ON / 5s OFF) + optional UVLO Fault (<8.0V)
+    const yUvlo = vToY(8.0);
+    ctx.strokeStyle = 'rgba(248, 113, 113, 0.75)';
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(x0, yUvlo);
+    ctx.lineTo(x1, yUvlo);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#f87171';
+    ctx.fillText('8.0V UVLO LIMIT', x0 + 6, yUvlo - 4);
+
+    if (medtronicUvloFault) {
+      // V_PACK dipped below 8.0V UVLO cutoff; V_OUT clamped flat at 0.00V
+      const vPackFault = 7.78 + 0.03 * Math.sin(t * 2.5);
+      ctx.strokeStyle = '#00B4D8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x0, vToY(8.15));
+      ctx.lineTo(x0 + plotW * 0.25, vToY(7.85));
+      ctx.lineTo(x1, vToY(vPackFault));
+      ctx.stroke();
+
+      // Output voltage V_OUT = 0.00V along 0V baseline
+      const yZero = vToY(0);
+      ctx.strokeStyle = '#f87171';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(x0, yZero);
+      ctx.lineTo(x1, yZero);
+      ctx.stroke();
+
+      ctx.fillStyle = '#f87171';
+      ctx.fillText('V_OUT: 0.00V (LOAD DISCONNECTED)', x0 + 6, yZero - 6);
+      ctx.fillStyle = '#90E0EF';
+      ctx.fillText(`V_PACK: ${vPackFault.toFixed(2)}V (<8.0V)`, x0 + 6, h - 4);
+      if (medtronicLiveReadout) {
+        medtronicLiveReadout.textContent = `LOW VOLTAGE FAULT • V_PACK: ${vPackFault.toFixed(2)}V • V_OUT: 0.00V`;
+        medtronicLiveReadout.className = 'text-[10px] font-mono text-red-400 font-bold';
+      }
+      return;
+    }
+
+    // Real-time scrolling 3s ON / 5s OFF activation pulses (3.2s visual period per 8s activation)
+    const cycleVisualSec = 3.2;
+    const dutyOn = 0.375; // 3s ON / (3s ON + 5s OFF)
+    const windowCycles = 5.5;
+    const scrollPhase = prefersReducedMotion ? 0 : t / cycleVisualSec;
+
+    const sampleAt = (xFrac) => {
+      const totalC = scrollPhase + xFrac * windowCycles;
+      const pulsePhase = totalC - Math.floor(totalC);
+      const isOn = pulsePhase < dutyOn;
+      // Gentle pack droop across window (11.2V -> 10.2V) + 0.45V ESR sag during 3s ON pulse
+      const baseV = 11.25 - xFrac * 0.95 - (isOn ? (pulsePhase / dutyOn) * 0.08 : 0);
+      const vPack = isOn ? baseV - 0.45 : baseV;
+      const vOut = isOn ? vPack : 0;
+      return { vPack, vOut, isOn, actNum: (Math.floor(totalC) % 60) + 1 };
+    };
+
+    // CH2: V_OUT (pulsed output voltage to 40W load, 0V during 5s OFF)
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    for (let px = 0; px <= plotW; px += 2) {
+      const { vOut } = sampleAt(px / plotW);
+      const y = vToY(vOut);
+      if (px === 0) ctx.moveTo(x0 + px, y);
+      else ctx.lineTo(x0 + px, y);
+    }
+    ctx.stroke();
+
+    // CH1: V_PACK (3S2P LIC pack voltage with ESR sag on each 40W pulse)
+    ctx.strokeStyle = '#00B4D8';
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    for (let px = 0; px <= plotW; px += 2) {
+      const { vPack } = sampleAt(px / plotW);
+      const y = vToY(vPack);
+      if (px === 0) ctx.moveTo(x0 + px, y);
+      else ctx.lineTo(x0 + px, y);
+    }
+    ctx.stroke();
+
+    const rightSample = sampleAt(1);
+    ctx.fillStyle = rightSample.isOn ? '#34d399' : '#90E0EF';
+    ctx.beginPath();
+    ctx.arc(x1, vToY(rightSample.vOut), 3.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#90E0EF';
+    ctx.fillText('CH1: V_PACK (11.3V→9.0V)', x0 + 4, h - 4);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(rightSample.isOn ? 'CH2: 40W PULSE ON' : 'CH2: 5s IDLE (0V)', x1 - 102, h - 4);
+
+    if (medtronicLiveReadout) {
+      const actStr = String(rightSample.actNum).padStart(2, '0');
+      medtronicLiveReadout.textContent = rightSample.isOn
+        ? `ACT #${actStr} ON • V_OUT: ${rightSample.vOut.toFixed(2)}V (40W)`
+        : `ACT #${actStr} IDLE • V_PACK: ${rightSample.vPack.toFixed(2)}V`;
+      medtronicLiveReadout.className = rightSample.isOn
+        ? 'text-[10px] font-mono text-emerald-300'
+        : 'text-[10px] font-mono text-blueprint-300';
+    }
+  }
+
   // =========================================================================
   // 8. UNIFIED 60FPS ANIMATION LOOP
   // =========================================================================
@@ -1088,6 +1457,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     drawHeroScope(t, dt);
     updateSvgAnimations(t, dt);
+    drawMedtronicScope(t);
     drawLab1Scope(t);
     drawLab5Scope(dt);
     drawLab18Scope(dt);
