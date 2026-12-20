@@ -1446,7 +1446,150 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 8. UNIFIED 60FPS ANIMATION LOOP
+  // 8. HERO PHOTO SLIDESHOW
+  // =========================================================================
+  const heroSlideshow = document.getElementById('heroPhotoSlideshow');
+  const heroSlideImgs = Array.from(document.querySelectorAll('.hero-slide-img'));
+  const heroSlideBtns = Array.from(document.querySelectorAll('.hero-slide-btn'));
+  const heroSlidePrevBtn = document.getElementById('heroSlidePrevBtn');
+  const heroSlideNextBtn = document.getElementById('heroSlideNextBtn');
+  const heroSlideAutoBtn = document.getElementById('heroSlideAutoBtn');
+  const heroSlideCounter = document.getElementById('heroSlideCounter');
+  const heroSlideRefLabel = document.getElementById('heroSlideRefLabel');
+
+  if (heroSlideshow && heroSlideImgs.length > 0) {
+    let activeSlideIdx = 0;
+    let autoPlayEnabled = !prefersReducedMotion;
+    let isHovered = false;
+    let slideTimerId = null;
+
+    const ACTIVE_BTN_CLASSES = [
+      'border-blueprint-500',
+      'bg-blueprint-800/90',
+      'text-white',
+      'shadow-[0_0_8px_rgba(0,180,216,0.25)]',
+    ];
+    const INACTIVE_BTN_CLASSES = [
+      'border-blueprint-500/50',
+      'hover:border-purple-400',
+      'hover:bg-purple-500/20',
+      'text-blueprint-300',
+      'hover:text-purple-300',
+    ];
+
+    function syncAutoButton() {
+      if (!heroSlideAutoBtn) return;
+      heroSlideAutoBtn.textContent = autoPlayEnabled ? 'AUTO' : 'HOLD';
+      heroSlideAutoBtn.setAttribute('aria-pressed', String(autoPlayEnabled));
+      heroSlideAutoBtn.classList.toggle('border-emerald-400/60', autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('bg-emerald-400/10', autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('hover:bg-emerald-400/20', autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('text-emerald-300', autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('border-amber-400/60', !autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('bg-amber-400/10', !autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('hover:bg-amber-400/20', !autoPlayEnabled);
+      heroSlideAutoBtn.classList.toggle('text-amber-300', !autoPlayEnabled);
+    }
+
+    function showHeroSlide(targetIdx) {
+      const total = heroSlideImgs.length;
+      activeSlideIdx = ((targetIdx % total) + total) % total;
+
+      heroSlideImgs.forEach((img, idx) => {
+        const isActive = idx === activeSlideIdx;
+        img.classList.toggle('opacity-100', isActive);
+        img.classList.toggle('opacity-0', !isActive);
+        img.classList.toggle('pointer-events-none', !isActive);
+      });
+
+      heroSlideBtns.forEach((btn, idx) => {
+        const isActive = idx === activeSlideIdx;
+        btn.setAttribute('aria-pressed', String(isActive));
+        ACTIVE_BTN_CLASSES.forEach((cls) => btn.classList.toggle(cls, isActive));
+        INACTIVE_BTN_CLASSES.forEach((cls) => btn.classList.toggle(cls, !isActive));
+      });
+
+      if (heroSlideCounter) {
+        const cur = String(activeSlideIdx + 1).padStart(2, '0');
+        const tot = String(total).padStart(2, '0');
+        heroSlideCounter.textContent = `CAM ${cur}/${tot}`;
+      }
+
+      if (heroSlideRefLabel) {
+        const ref = heroSlideImgs[activeSlideIdx].getAttribute('data-image-ref');
+        if (ref) heroSlideRefLabel.textContent = ref;
+      }
+    }
+
+    function restartAutoTimer() {
+      if (slideTimerId !== null) {
+        clearInterval(slideTimerId);
+        slideTimerId = null;
+      }
+      if (autoPlayEnabled) {
+        slideTimerId = setInterval(() => {
+          if (!isHovered) showHeroSlide(activeSlideIdx + 1);
+        }, 5500);
+      }
+    }
+
+    heroSlideBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-hero-slide-btn'));
+        if (Number.isInteger(idx)) {
+          showHeroSlide(idx);
+          restartAutoTimer();
+        }
+      });
+    });
+
+    if (heroSlidePrevBtn) {
+      heroSlidePrevBtn.addEventListener('click', () => {
+        showHeroSlide(activeSlideIdx - 1);
+        restartAutoTimer();
+      });
+    }
+
+    if (heroSlideNextBtn) {
+      heroSlideNextBtn.addEventListener('click', () => {
+        showHeroSlide(activeSlideIdx + 1);
+        restartAutoTimer();
+      });
+    }
+
+    if (heroSlideAutoBtn) {
+      heroSlideAutoBtn.addEventListener('click', () => {
+        autoPlayEnabled = !autoPlayEnabled;
+        syncAutoButton();
+        restartAutoTimer();
+      });
+    }
+
+    heroSlideshow.addEventListener('mouseenter', () => {
+      isHovered = true;
+    });
+    heroSlideshow.addEventListener('mouseleave', () => {
+      isHovered = false;
+    });
+    heroSlideshow.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showHeroSlide(activeSlideIdx - 1);
+        restartAutoTimer();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showHeroSlide(activeSlideIdx + 1);
+        restartAutoTimer();
+      }
+    });
+
+    syncAutoButton();
+    showHeroSlide(0);
+    restartAutoTimer();
+  }
+
+  // =========================================================================
+  // 9. UNIFIED 60FPS ANIMATION LOOP
   // =========================================================================
   let lastTs = performance.now();
 

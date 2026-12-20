@@ -441,39 +441,126 @@
         FIG. 1.0 - OPERATOR PROFILE &amp; HARDWARE ARCHITECTURE
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-        <!-- Operator photo -->
-        <div class="lg:col-span-5 flex flex-col">
-          <div class="relative flex-1 min-h-[340px] sm:min-h-[440px] border-2 border-blueprint-500/70 bg-blueprint-950/80 shadow-lg sweep-effect">
-            <div class="absolute inset-1 overflow-hidden border border-blueprint-500/30">
-              <img alt="Utkarsh Mandavilli competing with the CU Ultimate Frisbee team" class="w-full h-full object-cover object-[32%_25%] contrast-110" src="assets/images/utkarsh-web.jpg" width="1600" height="1067" />
+      <!-- Top Full-Width Header above Slideshow & Description -->
+      <div class="mb-6 bg-blueprint-950/55 backdrop-blur-[3px] border border-blueprint-500/40 px-5 py-4 md:px-6 md:py-5">
+        <div class="inline-block px-2.5 py-1 text-[10px] tracking-wider uppercase font-bold bg-blueprint-800 text-blueprint-300 border border-blueprint-500 mb-2.5">
+          SYSTEM ARCHITECTURE // ABOUT ME
+        </div>
+        <h2 class="text-lg sm:text-xl lg:text-2xl font-sans font-bold uppercase text-white tracking-wide leading-snug">
+          Electrical Engineer <span class="text-purple-400 font-light">//</span> Hardware Design, Power Electronics and System Integration
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <!-- Operator photo slideshow -->
+        <div id="heroPhotoSlideshow" class="lg:col-span-5 flex flex-col" data-purpose="operator-photo-slideshow">
+          <div class="relative aspect-square w-full border-2 border-blueprint-500/70 bg-blueprint-950/80 shadow-lg sweep-effect">
+            <div class="absolute inset-1 overflow-hidden border border-blueprint-500/30 bg-blueprint-950">
+              <img
+                data-hero-slide="0"
+                data-image-ref="IMAGE REF: UTKARSH-FRISBEE1.JPG // FIELD CAPTURE: CU ULTIMATE FRISBEE (D1)"
+                alt="Utkarsh Mandavilli competing with the CU Ultimate Frisbee team"
+                class="hero-slide-img absolute inset-0 w-full h-full object-cover object-[36%_25%] contrast-110 opacity-100 transition-opacity duration-500"
+                src="assets/images/utkarsh-frisbee1.jpg"
+                width="1600"
+                height="1066"
+              />
+              <img
+                data-hero-slide="1"
+                data-image-ref="IMAGE REF: CENTER_HANDLER.JPG // FIELD CAPTURE: CENTER HANDLER PIVOT"
+                alt="Utkarsh Mandavilli pivoting as center handler with the disc"
+                class="hero-slide-img absolute inset-0 w-full h-full object-cover object-[52%_32%] contrast-110 opacity-0 pointer-events-none transition-opacity duration-500"
+                src="assets/images/Center%20Handler.JPG"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                data-hero-slide="2"
+                data-image-ref="IMAGE REF: GREAT_SNAG.JPG // FIELD CAPTURE: LOW DISC SNAG"
+                alt="Utkarsh Mandavilli making a low snag on the Ultimate field"
+                class="hero-slide-img absolute inset-0 w-full h-full object-cover object-[40%_45%] contrast-110 opacity-0 pointer-events-none transition-opacity duration-500"
+                src="assets/images/Great%20Snag.JPG"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                data-hero-slide="3"
+                data-image-ref="IMAGE REF: UTE_ELLIOT_ZONE.JPG // FIELD CAPTURE: CUP ZONE DEFENSE"
+                alt="Utkarsh Mandavilli and Elliot trapping in CU Ultimate cup zone defense"
+                class="hero-slide-img absolute inset-0 w-full h-full object-cover object-[54%_38%] contrast-110 opacity-0 pointer-events-none transition-opacity duration-500"
+                src="assets/images/Ute%20and%20Elliot%20Zone.JPG"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                data-hero-slide="4"
+                data-image-ref="IMAGE REF: 2026_REGIONALS.JPG // FIELD CAPTURE: 2026 REGIONALS ROSTER"
+                alt="CU Ultimate Frisbee team photo at 2026 Regionals in front of the mountains"
+                class="hero-slide-img absolute inset-0 w-full h-full object-contain bg-blueprint-950 contrast-110 opacity-0 pointer-events-none transition-opacity duration-500"
+                src="assets/images/2026%20Regionals.JPG"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-            <div class="absolute top-4 left-4 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-blueprint-300">
+            <div class="absolute top-4 left-4 z-10 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-blueprint-300 pointer-events-none">
               SUBJECT: UTKARSH MANDAVILLI // CU BOULDER
             </div>
-            <div class="absolute bottom-4 right-4 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-emerald-300">
+            <div class="absolute bottom-4 right-4 z-10 text-[9px] bg-blueprint-950/85 px-2 py-0.5 border border-blueprint-500/50 text-emerald-300 pointer-events-none">
               ACTIVE: NASA COSGC • D1 ULTIMATE
             </div>
           </div>
+          <!-- Slideshow Selector Controls -->
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border border-blueprint-500/40 bg-blueprint-950/75 px-2.5 py-1.5" role="group" aria-label="Frisbee photo slideshow controls">
+            <div class="flex items-center gap-1.5">
+              <button
+                id="heroSlidePrevBtn"
+                type="button"
+                aria-label="Previous frisbee photo"
+                class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors"
+              >
+                ◀
+              </button>
+              <div class="flex items-center gap-1" role="group" aria-label="Select photo">
+                <button type="button" data-hero-slide-btn="0" aria-label="Photo 1: CU Ultimate Frisbee" aria-pressed="true" class="hero-slide-btn border border-blueprint-500 bg-blueprint-800/90 text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors shadow-[0_0_8px_rgba(0,180,216,0.25)]">01</button>
+                <button type="button" data-hero-slide-btn="1" aria-label="Photo 2: Center Handler" aria-pressed="false" class="hero-slide-btn border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors">02</button>
+                <button type="button" data-hero-slide-btn="2" aria-label="Photo 3: Great Snag" aria-pressed="false" class="hero-slide-btn border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors">03</button>
+                <button type="button" data-hero-slide-btn="3" aria-label="Photo 4: Ute and Elliot Zone" aria-pressed="false" class="hero-slide-btn border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors">04</button>
+                <button type="button" data-hero-slide-btn="4" aria-label="Photo 5: 2026 Regionals" aria-pressed="false" class="hero-slide-btn border border-blueprint-500/50 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors">05</button>
+              </div>
+              <button
+                id="heroSlideNextBtn"
+                type="button"
+                aria-label="Next frisbee photo"
+                class="border border-blueprint-500/60 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors"
+              >
+                ▶
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="heroSlideCounter" class="text-[10px] text-blueprint-300/80 font-mono tracking-wider">CAM 01/05</span>
+              <button
+                id="heroSlideAutoBtn"
+                type="button"
+                aria-pressed="true"
+                class="border border-emerald-400/60 bg-emerald-400/10 hover:bg-emerald-400/20 text-emerald-300 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors"
+              >
+                AUTO
+              </button>
+            </div>
+          </div>
           <div class="text-[10px] text-blueprint-300/70 mt-1.5 flex flex-wrap justify-between gap-2">
-            <span>IMAGE REF: UTKARSH.JPG // FIELD CAPTURE: CU ULTIMATE FRISBEE (D1)</span>
+            <span id="heroSlideRefLabel">IMAGE REF: UTKARSH-FRISBEE1.JPG // FIELD CAPTURE: CU ULTIMATE FRISBEE (D1)</span>
             <span>BACKPLANE: UM-01 LIVE NETLIST</span>
           </div>
         </div>
 
-        <!-- Engineering Statement, Bio, Links & Telemetry Metrics -->
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-5 bg-blueprint-950/60 backdrop-blur-[3px] border border-blueprint-500/40 p-5 md:p-6">
+        <!-- Engineering Statement, Bio & Links -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-6 bg-blueprint-950/60 backdrop-blur-[3px] border border-blueprint-500/40 p-5 md:p-8">
           <div>
-            <div class="inline-block px-2.5 py-1 text-[10px] tracking-wider uppercase font-bold bg-blueprint-800 text-blueprint-300 border border-blueprint-500 mb-3">
-              SYSTEM ARCHITECTURE // ABOUT ME
-            </div>
-            <h2 class="text-lg lg:text-xl font-sans font-bold uppercase text-white tracking-wide leading-snug">
-              Electrical Engineer <span class="text-purple-400 font-light">//</span> Hardware Design, Power Electronics and System Integration
-            </h2>
-            <p class="text-xl sm:text-2xl lg:text-[1.7rem] font-sans text-purple-300 font-semibold italic mt-2 tracking-[0.12em]">
+            <p class="text-xl sm:text-2xl lg:text-[1.7rem] font-sans text-purple-300 font-semibold italic tracking-[0.12em]">
               "Memento Mori. Memento Vivere."
             </p>
-            <p class="text-sm text-blueprint-100/90 leading-relaxed mt-3">
+            <p class="text-sm sm:text-[15px] text-blueprint-100/90 leading-relaxed mt-4">
               I am a senior pursuing a BS &amp; MS degree in Electrical Engineering at the University of Colorado-Boulder, where I continue to develop a wide range of technical and soft skills. Additionally I've obtained my Business Minor at the renowned Leeds School of Business. I specialize in hardware design, power and sensing electronics, digital and embedded systems, various coding/scripting languages, manufacturing and circuit testing. I work year-round as a Technical Lead at the NASA Colorado Space Grant Consortium where we develop and implement engineering solutions to terrestrial and extra-terrestrial problems. I'm also a dedicated member of the CU Ultimate Frisbee team which competes at the Division 1 Level of College Sports.
             </p>
           </div>
@@ -497,48 +584,51 @@
               <span>COCKFIGHT</span>
             </a>
           </div>
+        </div>
+      </div>
 
-          <!-- Gauges & Telemetry Readouts -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-b border-blueprint-500/40 py-4">
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
-              <span class="text-[10px] text-blueprint-300 block">CUSTOM PCBS</span>
-              <span class="text-lg xl:text-xl font-bold text-white leading-tight block">07 BOARDS</span>
-              <span class="text-[9px] text-emerald-400 block mt-0.5">Altium Designer</span>
-            </div>
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
-              <span class="text-[10px] text-blueprint-300 block">LAB STUDIES</span>
-              <span class="text-lg xl:text-xl font-bold text-purple-300 leading-tight block">06 REPORTS</span>
-              <span class="text-[9px] text-blueprint-300 block mt-0.5">ECEN 5730 SI/PDN</span>
-            </div>
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
-              <span class="text-[10px] text-blueprint-300 block">SPACE GRANT</span>
-              <span class="text-lg xl:text-xl font-bold text-white leading-tight block">TECH LEAD</span>
-              <span class="text-[9px] text-purple-300 block mt-0.5">NASA COSGC</span>
-            </div>
-            <div class="p-2.5 bg-blueprint-950/50 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
-              <span class="text-[10px] text-blueprint-300 block">COCKFIGHT ULTIMATE</span>
-              <span class="text-lg xl:text-xl font-bold text-white leading-tight block">SOCIAL CHAIR</span>
-              <span class="text-[9px] text-emerald-400 block mt-0.5">Club Sports</span>
+      <!-- Full-Width Telemetry Readouts & Live Oscilloscope -->
+      <div class="mt-6 lg:mt-8 space-y-5">
+        <!-- Gauges & Telemetry Readouts -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 border-t border-b border-blueprint-500/40 py-4 bg-blueprint-950/45 backdrop-blur-[2px] px-3 sm:px-4">
+          <div class="p-3 bg-blueprint-950/60 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
+            <span class="text-[10px] text-blueprint-300 block">CUSTOM PCBS</span>
+            <span class="text-lg xl:text-xl font-bold text-white leading-tight block">07 BOARDS</span>
+            <span class="text-[9px] text-emerald-400 block mt-0.5">Altium Designer</span>
+          </div>
+          <div class="p-3 bg-blueprint-950/60 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
+            <span class="text-[10px] text-blueprint-300 block">LAB STUDIES</span>
+            <span class="text-lg xl:text-xl font-bold text-purple-300 leading-tight block">06 REPORTS</span>
+            <span class="text-[9px] text-blueprint-300 block mt-0.5">ECEN 5730 SI/PDN</span>
+          </div>
+          <div class="p-3 bg-blueprint-950/60 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
+            <span class="text-[10px] text-blueprint-300 block">SPACE GRANT</span>
+            <span class="text-lg xl:text-xl font-bold text-white leading-tight block">TECH LEAD</span>
+            <span class="text-[9px] text-purple-300 block mt-0.5">NASA COSGC</span>
+          </div>
+          <div class="p-3 bg-blueprint-950/60 border border-blueprint-500/30 hover:border-purple-400/80 transition-colors">
+            <span class="text-[10px] text-blueprint-300 block">COCKFIGHT ULTIMATE</span>
+            <span class="text-lg xl:text-xl font-bold text-white leading-tight block">SOCIAL CHAIR</span>
+            <span class="text-[9px] text-emerald-400 block mt-0.5">Club Sports</span>
+          </div>
+        </div>
+
+        <!-- Live Signal Representation Oscilloscope (PDN Decoupling & Return Path Integrity) -->
+        <div class="border border-blueprint-500/40 p-3 sm:p-4 bg-blueprint-950/70 backdrop-blur-[3px]" id="heroWaveformBox">
+          <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] text-blueprint-300 mb-2">
+            <span>REAL-TIME ANALYTIC WAVEFORM: PDN DECOUPLING &amp; RETURN PATH INTEGRITY</span>
+            <div class="flex items-center gap-2">
+              <span id="heroScopeReadout" class="text-blueprint-100/80 font-mono">Vpp: 1.80V | LIVE</span>
+              <button id="injectTransientBtn" type="button" class="border border-blueprint-500/70 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
+                INJECT TRANSIENT
+              </button>
+              <button id="toggleHeroScopeBtn" type="button" class="border border-emerald-400/60 hover:bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
+                RUN
+              </button>
             </div>
           </div>
-
-          <!-- Live Signal Representation Oscilloscope (PDN Decoupling & Return Path Integrity) -->
-          <div class="border border-blueprint-500/40 p-3 bg-blueprint-950/60" id="heroWaveformBox">
-            <div class="flex flex-wrap justify-between items-center gap-2 text-[10px] text-blueprint-300 mb-2">
-              <span>REAL-TIME ANALYTIC WAVEFORM: PDN DECOUPLING &amp; RETURN PATH INTEGRITY</span>
-              <div class="flex items-center gap-2">
-                <span id="heroScopeReadout" class="text-blueprint-100/80 font-mono">Vpp: 1.80V | LIVE</span>
-                <button id="injectTransientBtn" type="button" class="border border-blueprint-500/70 hover:border-purple-400 hover:bg-purple-500/20 text-blueprint-300 hover:text-purple-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
-                  INJECT TRANSIENT
-                </button>
-                <button id="toggleHeroScopeBtn" type="button" class="border border-emerald-400/60 hover:bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 text-[9px] uppercase tracking-wider transition-colors">
-                  RUN
-                </button>
-              </div>
-            </div>
-            <div class="relative w-full h-20 border border-blueprint-500/20 bg-blueprint-950/80 overflow-hidden">
-              <canvas id="heroWaveformCanvas" class="w-full h-full block cursor-crosshair"></canvas>
-            </div>
+          <div class="relative w-full h-24 border border-blueprint-500/20 bg-blueprint-950/80 overflow-hidden">
+            <canvas id="heroWaveformCanvas" class="w-full h-full block cursor-crosshair"></canvas>
           </div>
         </div>
       </div>
